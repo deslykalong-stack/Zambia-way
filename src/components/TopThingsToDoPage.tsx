@@ -81,6 +81,7 @@ const RATING_THRESHOLDS: { value: number; label: string }[] = [
 ];
 
 interface TopThingsToDoPageProps {
+  initialCategory?: HeaderCategoryPreset;
   search: SearchCriteria;
   onUpdateSearch: (patch: Partial<SearchCriteria>) => void;
   favouriteIds: Set<string>;
@@ -490,6 +491,7 @@ const ReviewCard: React.FC<{ review: TravellerReviewRecord }> = ({ review }) => 
 };
 
 export const TopThingsToDoPage: React.FC<TopThingsToDoPageProps> = ({
+  initialCategory = 'Attractions',
   search,
   onUpdateSearch,
   favouriteIds,
@@ -499,7 +501,7 @@ export const TopThingsToDoPage: React.FC<TopThingsToDoPageProps> = ({
 }) => {
   // Header Controls
   const [headerCategory, setHeaderCategory] =
-    useState<HeaderCategoryPreset>('Attractions');
+    useState<HeaderCategoryPreset>(initialCategory);
   const [sortBy, setSortBy] = useState<TopThingsSortOption>(
     'price-available-most-reviewed'
   );
@@ -529,6 +531,12 @@ export const TopThingsToDoPage: React.FC<TopThingsToDoPageProps> = ({
   const datePopoverRef = useRef<HTMLDivElement | null>(null);
   const listingsTopRef = useRef<HTMLDivElement | null>(null);
   const detailSwipeStartXRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setHeaderCategory(initialCategory);
+    setActiveDetailAttraction(null);
+    setCurrentPage(1);
+  }, [initialCategory]);
 
   useEffect(() => {
     if (!isDatePopoverOpen) return;

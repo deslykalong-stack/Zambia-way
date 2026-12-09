@@ -557,8 +557,13 @@ export const HeroSearchSection: React.FC<HeroSearchSectionProps> = ({
                   <span>All Categories</span>
                 </button>
 
-                {/* 2 - 10. Specific Directory Categories in Exact Order */}
-                {DIRECTORY_CATEGORIES.map((cat) => {
+                {/* Specific Directory Categories in Order (excluding Adventure, Wildlife, and Events & MICE) */}
+                {DIRECTORY_CATEGORIES.filter(
+                  (cat) =>
+                    cat.id !== 'adventure' &&
+                    cat.id !== 'wildlife' &&
+                    cat.id !== 'events'
+                ).map((cat) => {
                   const Icon = CATEGORY_ICON_MAP[cat.id];
                   const isSelected = activeCategory === cat.id;
                   return (

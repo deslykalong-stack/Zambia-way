@@ -46,6 +46,7 @@ import {
   RestaurantDestinationName,
   RestaurantEntry,
 } from './data/restaurantsData';
+import { HeaderCategoryPreset } from './data/topAttractionsData';
 import {
   BookingCategory,
   CategoryFilter,
@@ -116,6 +117,9 @@ export default function App() {
   const [placesToStayResetKey, setPlacesToStayResetKey] = useState<number>(0);
   const [restaurantsResetKey, setRestaurantsResetKey] = useState<number>(0);
   const [transportResetKey, setTransportResetKey] = useState<number>(0);
+  const [topThingsToDoResetKey, setTopThingsToDoResetKey] = useState<number>(0);
+  const [selectedAttractionCategory, setSelectedAttractionCategory] =
+    useState<HeaderCategoryPreset>('Attractions');
   const [selectedRestaurantDestination, setSelectedRestaurantDestination] =
     useState<RestaurantDestinationName | null>(null);
   const [selectedRestaurantCollection, setSelectedRestaurantCollection] =
@@ -390,44 +394,41 @@ export default function App() {
     if (isDirectoryForceOpen && !search.query.trim()) {
       setIsDirectoryForceOpen(false);
     }
-    if (activePage !== 'home') {
-      setActivePage('home');
-    }
 
-    // Connect categories to website sections:
-    // Accommodation → Places to Stay in Zambia (#places-to-stay-section)
-    // Restaurants → Restaurants in Zambia (#restaurants-section)
-    // Transport → Transport services and providers in Zambia (#transport-section)
-    // Tours & Safaris, Adventure, Wildlife, Cultural Heritage, Events & MICE, Wellness & Retreats → Things to Do in Zambia (#things-to-do-section)
-    window.setTimeout(() => {
-      let targetId = '';
-      if (category === 'accommodation') {
-        targetId = 'places-to-stay-section';
-      } else if (category === 'restaurants') {
-        targetId = 'restaurants-section';
-      } else if (category === 'transport') {
-        targetId = 'transport-section';
-      } else if (
-        category === 'tours-safaris' ||
-        category === 'adventure' ||
-        category === 'wildlife' ||
-        category === 'culture' ||
-        category === 'events' ||
-        category === 'wellness' ||
-        category === 'attractions'
-      ) {
-        targetId = 'things-to-do-section';
-      } else if (category === 'all') {
-        targetId = 'places-to-stay-section';
-      }
-
-      if (targetId) {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    switch (category) {
+      case 'accommodation':
+        handleOpenAccommodationPage();
+        return;
+      case 'transport':
+        handleOpenTransportPage();
+        return;
+      case 'tours-safaris':
+        handleOpenTopThingsToDo('Tours & Adventure');
+        return;
+      case 'restaurants':
+        handleOpenRestaurantsPage();
+        return;
+      case 'culture':
+        handleOpenTopThingsToDo('Museums & Heritage');
+        return;
+      case 'wellness':
+        handleOpenTopThingsToDo('Shopping & Markets');
+        return;
+      case 'all':
+        if (activePage !== 'home') {
+          setActivePage('home');
         }
-      }
-    }, 60);
+        return;
+      default:
+        if (activePage !== 'home') {
+          setActivePage('home');
+        }
+        window.setTimeout(() => {
+          document
+            .getElementById('things-to-do-section')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+    }
   };
 
   const scrollToHomeTarget = (elementId: string) => {
@@ -462,11 +463,7 @@ export default function App() {
         handleOpenTransportPage();
         break;
       case 'safaris':
-        setActivePage('home');
-        setActiveCategory('tours-safaris');
-        setIsDirectoryForceOpen(false);
-        setSearch((prev) => ({ ...prev, query: '' }));
-        scrollToHomeTarget('things-to-do-section');
+        handleOpenTopThingsToDo('Tours & Adventure');
         break;
       case 'dining':
         handleOpenRestaurantsPage();
@@ -476,7 +473,7 @@ export default function App() {
         break;
       case 'things-to-do':
       case 'things-to-do-zambia':
-        handleOpenTopThingsToDo();
+        handleOpenTopThingsToDo('Attractions');
         break;
       case 'popular-destinations':
         setActivePage('home');
@@ -492,11 +489,7 @@ export default function App() {
         scrollToHomeTarget('things-to-do-section');
         break;
       case 'cultural-heritage':
-        setActivePage('home');
-        setActiveCategory('culture');
-        setIsDirectoryForceOpen(false);
-        setSearch((prev) => ({ ...prev, query: '' }));
-        scrollToHomeTarget('things-to-do-section');
+        handleOpenTopThingsToDo('Museums & Heritage');
         break;
       case 'trip-bill':
         handleToggleTopBarBill();
@@ -877,16 +870,27 @@ export default function App() {
 
   const handleFooterSelectCategory = (category: CategoryFilter) => {
     if (category === 'accommodation') {
-      setPlacesToStayResetKey((k) => k + 1);
-      setActivePage('places-to-stay');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      handleOpenAccommodationPage();
+      return;
+    }
+    if (category === 'transport') {
+      handleOpenTransportPage();
+      return;
+    }
+    if (category === 'tours-safaris') {
+      handleOpenTopThingsToDo('Tours & Adventure');
       return;
     }
     if (category === 'restaurants') {
-      setSelectedRestaurantDestination(null);
-      setSelectedRestaurantCollection(null);
-      setActivePage('restaurants-destinations');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      handleOpenRestaurantsPage();
+      return;
+    }
+    if (category === 'culture') {
+      handleOpenTopThingsToDo('Museums & Heritage');
+      return;
+    }
+    if (category === 'wellness') {
+      handleOpenTopThingsToDo('Shopping & Markets');
       return;
     }
     setActivePage('home');
@@ -899,7 +903,11 @@ export default function App() {
     }, 50);
   };
 
-  const handleOpenTopThingsToDo = () => {
+  const handleOpenTopThingsToDo = (
+    category: HeaderCategoryPreset = 'Attractions'
+  ) => {
+    setSelectedAttractionCategory(category);
+    setTopThingsToDoResetKey((k) => k + 1);
     setActivePage('top-things-to-do');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -953,6 +961,7 @@ export default function App() {
 
   const handleNavigateHomeFromTopThings = () => {
     setActivePage('home');
+    setActiveCategory('all');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -976,7 +985,11 @@ export default function App() {
           : activePage === 'transport'
             ? 'transport'
             : activePage === 'top-things-to-do'
-              ? 'things-to-do'
+              ? selectedAttractionCategory === 'Tours & Adventure'
+                ? 'safaris'
+                : selectedAttractionCategory === 'Museums & Heritage'
+                  ? 'cultural-heritage'
+                  : 'things-to-do'
               : showBookingDirectory
                 ? 'directory'
                 : activeCategory === 'tours-safaris'
@@ -1010,6 +1023,8 @@ export default function App() {
         <>
           <main className="flex-1">
             <TopThingsToDoPage
+              key={`${topThingsToDoResetKey}-${selectedAttractionCategory}`}
+              initialCategory={selectedAttractionCategory}
               search={search}
               onUpdateSearch={handleUpdateSearch}
               favouriteIds={favouriteIds}
@@ -1256,7 +1271,7 @@ export default function App() {
                   onSelectDestination={setSelectedDestination}
                   onExploreSponsored={handleExploreSponsored}
                   onBrowseAllDirectory={handleBrowseAllDirectory}
-                  onOpenTopThingsToDo={handleOpenTopThingsToDo}
+                  onOpenTopThingsToDo={() => handleOpenTopThingsToDo('Attractions')}
                   onOpenAccommodationPage={handleOpenAccommodationPage}
                   onSelectAccommodationListing={setSelectedListing}
                   onOpenRestaurantsPage={handleOpenRestaurantsPage}
@@ -1452,7 +1467,7 @@ export default function App() {
           setToastMessage(`Region updated to ${nextCountry}`);
         }}
         onSelectDirectoryCategory={handleFooterSelectCategory}
-        onScrollToThingsToDo={handleOpenTopThingsToDo}
+        onScrollToThingsToDo={() => handleOpenTopThingsToDo('Attractions')}
         onOpenInfoModal={setFooterInfoTopic}
       />
 
@@ -1541,7 +1556,7 @@ export default function App() {
         onOpenAccommodationListing={setSelectedListing}
         onOpenRestaurant={setSelectedRestaurant}
         onOpenDiscoveryItem={setSelectedDiscoveryItem}
-        onOpenTopThingsToDo={handleOpenTopThingsToDo}
+        onOpenTopThingsToDo={() => handleOpenTopThingsToDo('Attractions')}
         onOpenAccommodationPage={handleOpenAccommodationPage}
         onOpenRestaurantsPage={handleOpenRestaurantsPage}
         onOpenTransportPage={handleOpenTransportPage}
