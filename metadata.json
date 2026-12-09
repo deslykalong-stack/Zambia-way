@@ -1,0 +1,6 @@
+{
+  "name": "ZambiaWay",
+  "description": "All-in-one Zambia travel booking platform for accommodation, airport transfers, guided activities, and restaurants with a live itemized trip bill.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
