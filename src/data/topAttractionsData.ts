@@ -2162,8 +2162,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
       "author": "pragati9",
       "excerpt": "Anyway the sky was overcast so we enjoyed walking in the area and marvelling at the human resilience and intelligence."
     },
-    "imageUrl": "",
-    "galleryImages": []
+    "imageUrl": "/src/assets/images/nachikufu_caves_zambia_1796149130818.jpg",
+    "galleryImages": [
+      "/src/assets/images/nachikufu_caves_zambia_1796149130818.jpg"
+    ]
   },
   {
     "rank": 59,
@@ -2375,8 +2377,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
     ],
     "location": "Luapula Province",
     "shortDescription": "Spectacular twin waterfalls on the Ng'ona River in Luapula Province, surrounded by beautiful vegetation, trails and swimming areas.",
-    "imageUrl": "",
-    "galleryImages": []
+    "imageUrl": "/src/assets/images/lumangwe_waterfall_zambia_1796090964990.jpg",
+    "galleryImages": [
+      "/src/assets/images/lumangwe_waterfall_zambia_1796090964990.jpg"
+    ]
   },
   {
     "rank": 66,
@@ -2597,8 +2601,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
       "Budget-friendly"
     ],
     "shortDescription": "Also known as Kafulamase Mountain, a mountain destination associated with hiking, prayer and outdoor exploration.",
-    "imageUrl": "",
-    "galleryImages": [],
+    "imageUrl": "/src/assets/images/mukuyu_big_tree_kabwe_1796146399498.jpg",
+    "galleryImages": [
+      "/src/assets/images/mukuyu_big_tree_kabwe_1796146399498.jpg"
+    ],
     "verificationNote": "Exact location & trail access to be verified"
   },
   {
@@ -2892,8 +2898,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
       "Budget-friendly"
     ],
     "shortDescription": "A historical monument commemorating the Scottish explorer and missionary David Livingstone.",
-    "imageUrl": "",
-    "galleryImages": []
+    "imageUrl": "/src/assets/images/dag_hammarskjold_memorial_ndola_1796381256086.jpg",
+    "galleryImages": [
+      "/src/assets/images/dag_hammarskjold_memorial_ndola_1796381256086.jpg"
+    ]
   },
   {
     "rank": 84,
@@ -3058,8 +3066,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
       "Large groups"
     ],
     "shortDescription": "A shopping and leisure destination featuring retail experiences and landscaped surroundings.",
-    "imageUrl": "",
-    "galleryImages": [],
+    "imageUrl": "/src/assets/images/zambia_organic_farm_gardens_1796149134523.jpg",
+    "galleryImages": [
+      "/src/assets/images/zambia_organic_farm_gardens_1796149134523.jpg"
+    ],
     "verificationNote": "Location & Zambian directory fit to be verified"
   },
   {
@@ -3259,8 +3269,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
     ],
     "verificationNote": "Location & visiting hours to be verified",
     "shortDescription": "A religious site and place of worship listed among Zambia's visitor attractions.",
-    "imageUrl": "",
-    "galleryImages": []
+    "imageUrl": "/src/assets/images/jame_mosque_lusaka_1796090965838.jpg",
+    "galleryImages": [
+      "/src/assets/images/jame_mosque_lusaka_1796090965838.jpg"
+    ]
   },
   {
     "rank": 97,
@@ -6456,8 +6468,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
     ],
     "verificationNote": "Neutral placeholder · Specific services & Zambia-based operations to be verified",
     "shortDescription": "Tourism and travel experience provider in Southern Africa. Specific services and Zambia-based operations should be verified.",
-    "imageUrl": "",
-    "galleryImages": []
+    "imageUrl": "/src/assets/images/zambia_4x4_car_hire_rental_1796159182541.jpg",
+    "galleryImages": [
+      "/src/assets/images/zambia_4x4_car_hire_rental_1796159182541.jpg"
+    ]
   },
   {
     "rank": 212,
@@ -6904,8 +6918,10 @@ export const LOADED_ATTRACTIONS: TopAttractionEntry[] = [
     ],
     "verificationNote": "Neutral placeholder · Specific activities & destinations to be verified",
     "shortDescription": "Safari and outdoor travel provider. Specific activities and destinations should be verified before adding further details.",
-    "imageUrl": "",
-    "galleryImages": []
+    "imageUrl": "/src/assets/images/camp_south_luangwa_1795960068206.jpg",
+    "galleryImages": [
+      "/src/assets/images/camp_south_luangwa_1795960068206.jpg"
+    ]
   },
   {
     "rank": 227,

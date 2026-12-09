@@ -3141,7 +3141,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     },
     secondaryReviewExcerpt: 'Delicious tasting menu in a magical setting.',
     menuUrl: 'https://chefsungani.com/',
-    images: ['/src/assets/images/sungani_tasting_menu_1796498992121.jpg'],
+    images: ['/src/assets/images/livingstone_boma_dining_1796831954861.jpg'],
     photoCaptions: [
       'Illustrative dish visual: Poached Zambezi bream, cured crayfish, chibwantu & creative tasting menu',
     ],
@@ -3196,7 +3196,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'The Kudu was amazing.',
     },
     secondaryReviewExcerpt: 'Really enjoyed my lunch! Great service and even better food!',
-    images: ['/src/assets/images/zest_kudu_espetada_1796498992628.jpg'],
+    images: ['/src/assets/images/chuma_grill_bar_1796475620780.jpg'],
     photoCaptions: [
       'Illustrative dish visual: Aged beef espetada, chimichurri sauce, kudu dishes & bar setting',
     ],
@@ -3250,7 +3250,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'An extraordinary seafood meal.',
     },
     contactPhone: '+260 77 2620002',
-    images: ['/src/assets/images/sea_spice_seafood_1796498992680.jpg'],
+    images: ['/src/assets/images/livingstone_garden_cafe_1796831955710.jpg'],
     photoCaptions: [
       'Illustrative dish visual: Fresh seafood, sushi California rolls, prawns, calamari & Greek salad',
     ],
@@ -3473,7 +3473,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'Especially recommend the lamb-skewered lamb appetizer, the pork chops, steak.',
     },
     secondaryReviewExcerpt: 'Still a great place.',
-    images: ['/src/assets/images/old_farm_house_grill_1796498993046.jpg'],
+    images: ['/src/assets/images/restaurants/lusaka/grandaddys_grill.jpg'],
     photoCaptions: [
       'Illustrative dish visual: Flame-grilled steak, lamb skewers, pork chops & garden dining',
     ],
@@ -3581,7 +3581,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     },
     secondaryReviewExcerpt: 'A beautiful dining experience.',
     menuUrl: 'https://www.anantara.com/en/royal-livingstone/restaurants/the-old-drift-restaurant',
-    images: [],
+    images: ['/src/assets/images/dining_lusaka_terrace_1795960069457.jpg'],
     photoCaptions: [
       'Restaurant setting, elegant dining tables and fine-dining dishes',
     ],
@@ -3685,7 +3685,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     featuredReview: {
       excerpt: 'Good food, large portions and cheap drinks.',
     },
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/harrys_grill_food.jpg'],
     photoCaptions: [
       'Chicken stir-fry, beef lasagna, pub and grill exterior and generous portions',
     ],
@@ -3737,7 +3737,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'Lovely experience.',
     },
     secondaryReviewExcerpt: 'A lively experience.',
-    images: [],
+    images: ['/src/assets/images/livingstone_boma_dining_1796831954861.jpg'],
     photoCaptions: [
       'Authentic African dining, live cooking stations, traditional entertainment & boma setup',
     ],
@@ -3903,7 +3903,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: "The hidden gem everyone's talking about.",
     },
     secondaryReviewExcerpt: 'Amazing food!',
-    images: ['/src/assets/images/nomads_rest_bistro_1796498993984.jpg'],
+    images: ['/src/assets/images/livingstone_garden_cafe_1796831955710.jpg'],
     photoCaptions: [
       'Illustrative dish visual: Coffee, pastries, Greek salad platter & cheesecake',
     ],
@@ -3953,7 +3953,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       'Fish and chips, fresh Zambezi bream & mixed grill platters',
       'Full cocktail bar with river-breeze lounge seating',
     ],
-    images: [],
+    images: ['/src/assets/images/restaurants/elephant_cafe_deck.jpg'],
     photoCaptions: [
       'Zambezi sunset dining, riverside restaurant, fish and chips, bream, cocktails & garden seating',
     ],
@@ -4004,7 +4004,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     featuredReview: {
       excerpt: 'Located near Livingstone CBD offering traditional Indian dining.',
     },
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/copper_pot_curry.jpg'],
     photoCaptions: ['Indian meals, restaurant interior and exterior near CBD'],
     coordinates: { lat: -17.8464, lng: 25.8567 },
     schedule: {
@@ -4054,7 +4054,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'If you want to enjoy your dinner/lunch in a quiet and friendly place...',
     },
     secondaryReviewExcerpt: 'Heart warming food.',
-    images: [],
+    images: ['/src/assets/images/livingstone_garden_cafe_1796831955710.jpg'],
     photoCaptions: [
       "Chicken burger, iced coffee, mochaccino, outdoor seating & children's garden play area",
     ],
@@ -4105,7 +4105,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     featuredReview: {
       excerpt: 'Bistro vibes in Livingstone.',
     },
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/mint_lounge_1.jpg'],
     photoCaptions: ['Lounge interior, dining setup and modern bistro food presentation'],
     coordinates: { lat: -17.8561, lng: 25.8535 },
     schedule: {
@@ -4164,7 +4164,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'Lovely place, great desserts!',
     },
     secondaryReviewExcerpt: 'Best cakes and desserts!',
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/zambean_coffee.jpg'],
     photoCaptions: ['Cakes, desserts, coffee and Mazza Cafe interior'],
     coordinates: { lat: -17.8479, lng: 25.8594 },
     schedule: {
@@ -4214,7 +4214,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     featuredReview: {
       excerpt: 'Operated by Andrew, the Lodge is a slice of heaven with its chalets, pool, and...',
     },
-    images: [],
+    images: ['/src/assets/images/chililabombwe_dining_courtyard_1796488116980.jpg'],
     photoCaptions: ['Lodge restaurant, breakfast, pasta, pool area & outdoor dining'],
     coordinates: { lat: -17.8615, lng: 25.8648 },
     schedule: {
@@ -4264,7 +4264,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       excerpt: 'Simply the best savoury and sweet waffles in town.',
     },
     secondaryReviewExcerpt: 'Best waffles in Livingstone.',
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/corner_cafe.jpg'],
     photoCaptions: [
       'Sweet chilli chicken waffle, savoury waffles, ice cream waffles & cafe interior',
     ],
@@ -4318,7 +4318,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     },
     secondaryReviewExcerpt: 'Note: some traveler reviews mention occasional peak-hour waiting times.',
     menuUrl: 'https://hungrylion.co.zm/',
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/bojangles_1.jpg'],
     photoCaptions: ['Fast-food meals, burgers, chicken & restaurant exterior'],
     coordinates: { lat: -17.8458, lng: 25.8559 },
     schedule: {
@@ -4370,7 +4370,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
     },
     secondaryReviewExcerpt: 'Good pizzas.',
     menuUrl: 'https://debonairspizza.africa/',
-    images: [],
+    images: ['/src/assets/images/restaurants/lusaka/eataly_pizzeria.jpg'],
     photoCaptions: ['Pizzas, takeaway meals, restaurant exterior & branded dining area'],
     coordinates: { lat: -17.8529, lng: 25.8543 },
     schedule: {
@@ -4418,7 +4418,7 @@ export const LIVINGSTONE_RESTAURANTS: RestaurantEntry[] = [
       'Consistent 4.3/5 rating across nearly 300 traveler reviews',
     ],
     menuUrl: 'https://kubucafe.com/',
-    images: [],
+    images: ['/src/assets/images/restaurants/cafe_zambezi_food.jpg'],
     photoCaptions: ['Kubu Cafe dining, fresh food, espresso drinks & café setting'],
     coordinates: { lat: -17.8482, lng: 25.8532 },
     schedule: {

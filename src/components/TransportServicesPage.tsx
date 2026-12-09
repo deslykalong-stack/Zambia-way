@@ -1169,13 +1169,10 @@ export const TransportServicesPage: React.FC<TransportServicesPageProps> = ({
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="max-w-3xl space-y-1.5">
+            <div className="max-w-3xl">
               <h1 className="text-2xl sm:text-4xl font-display font-extrabold text-[#002B11] tracking-tight">
                 Transport Services and Providers in Zambia
               </h1>
-              <p className="text-sm sm:text-base text-[#002B11]/70 leading-relaxed">
-                Explore trusted transport companies across Zambia, including airport transfers, car rentals, 4x4 safari vehicles, intercity shuttles, domestic flights, air charters and taxi services.
-              </p>
             </div>
 
             <div className="shrink-0 text-sm font-bold text-[#002B11] tabular-nums">

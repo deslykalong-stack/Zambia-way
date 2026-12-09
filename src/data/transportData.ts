@@ -481,6 +481,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Kitwe',
     locations: ['Kitwe'],
     coordinates: spreadCoords('Kitwe', 1),
+    imageUrl: '/src/assets/images/voyagers_4x4_hilux_lusaka_1796664433693.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Copperbelt car rental branch in Parklands, Kitwe providing passenger vehicles and rugged 4x4s for regional travel.',
@@ -511,6 +512,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone Airport', 1),
+    imageUrl: '/src/assets/images/zambia_airport_shuttle_1796831955609.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Airport car hire desk at Harry Mwanga Nkumbula International Airport in Livingstone for Victoria Falls visitors.',
@@ -541,6 +543,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Ndola',
     locations: ['Ndola'],
     coordinates: spreadCoords('Ndola', 1),
+    imageUrl: '/src/assets/images/global_car_flight_sedan_lusaka_1796664966402.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Central Ndola car rental office on Arusha Street serving Copperbelt commercial travel and regional vehicle hire.',
@@ -571,6 +574,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Ndola',
     locations: ['Ndola'],
     coordinates: spreadCoords('SMKIA', 1),
+    imageUrl: '/src/assets/images/chilu_car_hire_suv_lusaka_1796664964952.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Airport car hire desk at Simon Mwansa Kapwepwe International Airport (SMKIA) serving Ndola and Copperbelt arrivals.',
@@ -601,6 +605,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Solwezi',
     locations: ['Solwezi'],
     coordinates: spreadCoords('Solwezi', 1),
+    imageUrl: '/src/assets/images/macfarlanes_safari_prado_zambia_1796664435667.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'North-Western Province car hire branch in Solwezi offering dependable 4x4 vehicles for mining and regional routes.',
@@ -631,6 +636,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 5),
+    imageUrl: '/src/assets/images/lusaka_executive_chauffeur_1796831955825.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka car hire and tour transport company providing executive and leisure rentals across the capital and beyond.',
@@ -657,6 +663,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone', 3),
+    imageUrl: '/src/assets/images/luchi_car_hire_mpv_lusaka_1796664965958.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Livingstone car rental provider offering practical city and regional vehicles for exploring Victoria Falls and Southern Province.',
@@ -683,6 +690,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 6),
+    imageUrl: '/src/assets/images/cherish_intercity_shuttle_zambia_1796664435662.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Lusaka travel and vehicle hire provider coordinating passenger cars, group shuttles and local tour transport.',
@@ -709,6 +717,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 7),
+    imageUrl: '/src/assets/images/global_car_flight_sedan_lusaka_1796664966402.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka vehicle rental company supplying clean sedans and executive SUVs for city travel and corporate mobility.',
@@ -735,6 +744,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone', 4),
+    imageUrl: '/src/assets/images/zambia_4x4_car_hire_rental_1796159182541.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Livingstone transport and rental company serving visitors to Victoria Falls and surrounding riverfront lodges.',
@@ -761,6 +771,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Chongwe',
     locations: ['Chongwe'],
     coordinates: spreadCoords('Chongwe', 1),
+    imageUrl: '/src/assets/images/chilu_car_hire_suv_lusaka_1796664964952.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Chongwe-based car hire operator conveniently positioned along the eastern corridor connecting Lusaka and Lower Zambezi.',
@@ -787,6 +798,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 8),
+    imageUrl: '/src/assets/images/voyagers_4x4_hilux_lusaka_1796664433693.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Lusaka car rental and tour logistics firm providing reliable transport for city travel and out-of-town excursions.',
@@ -813,6 +825,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 9),
+    imageUrl: '/src/assets/images/luchi_car_hire_mpv_lusaka_1796664965958.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka fleet and vehicle rental provider catering to corporate contracts and short-term city hire.',
@@ -839,6 +852,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 10),
+    imageUrl: '/src/assets/images/shamba_chauffeured_suv_lusaka_1796664434668.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Lusaka automotive mobility and car hire company offering fleet rentals for corporate and regional road transport.',
@@ -865,6 +879,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 11),
+    imageUrl: '/src/assets/images/zambia_airport_shuttle_1796831955609.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Lusaka vehicle rental and logistics operator supporting production crews, group transport and general car hire.',
@@ -891,6 +906,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 12),
+    imageUrl: '/src/assets/images/lusaka_executive_chauffeur_1796831955825.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka-based car rental firm supplying reliable passenger cars for city business and domestic travel.',
@@ -917,6 +933,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 13),
+    imageUrl: '/src/assets/images/macfarlanes_safari_prado_zambia_1796664435667.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Lusaka tours and vehicle rental company offering passenger vehicles for city stays and Zambian sightseeing trips.',
@@ -943,6 +960,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 14),
+    imageUrl: '/src/assets/images/global_car_flight_sedan_lusaka_1796664966402.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka vehicle hire business providing passenger cars and utility transport for local and regional journeys.',
@@ -969,6 +987,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 15),
+    imageUrl: '/src/assets/images/chilu_car_hire_suv_lusaka_1796664964952.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Lusaka car hire, travel and tour operator offering passenger rentals and guided domestic excursion logistics.',
@@ -995,6 +1014,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 16),
+    imageUrl: '/src/assets/images/luchi_car_hire_mpv_lusaka_1796664965958.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka-based car hire and touring company supplying city sedans and SUVs for business and leisure travellers.',
@@ -1021,6 +1041,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 17),
+    imageUrl: '/src/assets/images/lusaka_executive_chauffeur_1796831955825.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka transport and rental enterprise offering dependable vehicles for corporate errands and regional travel.',
@@ -1047,6 +1068,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 18),
+    imageUrl: '/src/assets/images/global_car_flight_sedan_lusaka_1796664966402.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Independent Lusaka car hire service focused on practical passenger vehicle rentals for city and highway trips.',
@@ -1073,6 +1095,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 19),
+    imageUrl: '/src/assets/images/cherish_intercity_shuttle_zambia_1796664435662.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Express mobility and car rental provider in Lusaka supporting timely executive pickups and urban rentals.',
@@ -1099,6 +1122,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 20),
+    imageUrl: '/src/assets/images/luchi_car_hire_mpv_lusaka_1796664965958.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka car hire and travel operator arranging vehicles and regional tour transport across Zambia.',
@@ -1125,6 +1149,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 21),
+    imageUrl: '/src/assets/images/voyagers_4x4_hilux_lusaka_1796664433693.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Lusaka vehicle rental company supplying SUVs and passenger cars for corporate and visitor travel.',
@@ -1151,6 +1176,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 22),
+    imageUrl: '/src/assets/images/zambia_airport_shuttle_1796831955609.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Lusaka operator connecting travel planning, tour transport and car hire for intercity and local routes.',
@@ -1177,6 +1203,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Chirundu',
     locations: ['Chirundu'],
     coordinates: spreadCoords('Chirundu', 1),
+    imageUrl: '/src/assets/images/chilu_car_hire_suv_lusaka_1796664964952.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Chirundu-based car hire and transport operator serving Zambezi Valley travellers and southern border transit.',
@@ -1203,6 +1230,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Solwezi',
     locations: ['Solwezi'],
     coordinates: spreadCoords('Solwezi', 2),
+    imageUrl: '/src/assets/images/macfarlanes_safari_prado_zambia_1796664435667.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Solwezi branch of Blue Berry Travel providing car rentals and regional ground mobility in North-Western Province.',
@@ -1229,6 +1257,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 23),
+    imageUrl: '/src/assets/images/nzange_safari_cruiser_lusaka_1796664966493.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Lusaka travel and car rental company helping visitors arrange vehicles and domestic transport itineraries.',
@@ -1255,6 +1284,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 24),
+    imageUrl: '/src/assets/images/cherish_intercity_shuttle_zambia_1796664435662.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Lusaka travel, tour and vehicle hire operator serving conferences, group transfers and local sightseeing.',
@@ -1281,6 +1311,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Kafue',
     locations: ['Kafue'],
     coordinates: spreadCoords('Kafue', 1),
+    imageUrl: '/src/assets/images/lusaka_executive_chauffeur_1796831955825.jpg',
     visualVehicleKind: 'limo',
     shortDescription:
       'Chauffeured luxury limousine and executive car hire operating from Kafue for events, VIP transfers and corporate travel.',
@@ -1308,6 +1339,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 25),
+    imageUrl: '/src/assets/images/global_car_flight_sedan_lusaka_1796664966402.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Corporate fleet management and car rental operator in Lusaka offering long-term leasing and daily business vehicles.',
@@ -1334,6 +1366,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 26),
+    imageUrl: '/src/assets/images/luchi_car_hire_mpv_lusaka_1796664965958.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Lusaka branch of Blue Berry Travel coordinating vehicle rentals, corporate transport and domestic travel.',
@@ -1360,6 +1393,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Kitwe',
     locations: ['Kitwe'],
     coordinates: spreadCoords('Kitwe', 2),
+    imageUrl: '/src/assets/images/shamba_chauffeured_suv_lusaka_1796664434668.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Kitwe branch of Blue Berry Travel supplying vehicle hire and Copperbelt ground transport services.',
@@ -1386,6 +1420,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 27),
+    imageUrl: '/src/assets/images/lusaka_executive_chauffeur_1796831955825.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Straightforward car rental company in Lusaka offering city hatchbacks, sedans and SUVs for daily hire.',
@@ -1412,6 +1447,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka', 28),
+    imageUrl: '/src/assets/images/zambia_airport_shuttle_1796831955609.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Lusaka car hire and tour transport provider supporting city mobility, group shuttles and regional road tours.',
@@ -1438,6 +1474,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone', 5),
+    imageUrl: '/src/assets/images/zambia_4x4_car_hire_rental_1796159182541.jpg',
     visualVehicleKind: '4x4',
     shortDescription:
       'Livingstone car rental operator providing city cars and 4x4 vehicles near Victoria Falls and Zambezi lodges.',
@@ -1464,6 +1501,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone', 6),
+    imageUrl: '/src/assets/images/transfer_safari_4x4_1795960068355.jpg',
     visualVehicleKind: 'safari',
     shortDescription:
       'Livingstone tour and transport operator offering guided activities, safari vehicles and regional transfers in Zambia.',
@@ -1599,6 +1637,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone Airport', 3),
+    imageUrl: '/src/assets/images/global_car_flight_sedan_lusaka_1796664966402.jpg',
     visualVehicleKind: 'sedan',
     shortDescription:
       'Dedicated point-to-point private transfers from Livingstone Airport (LVI) directly to town hotels and Zambezi resorts.',
@@ -1630,6 +1669,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone Airport', 4),
+    imageUrl: '/src/assets/images/zambia_airport_shuttle_1796831955609.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Scheduled and private airport shuttles operating between Harry Mwanga Nkumbula International Airport (LVI) and local destinations.',
@@ -1660,6 +1700,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('Livingstone', 7),
+    imageUrl: '/src/assets/images/cherish_intercity_shuttle_zambia_1796664435662.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Airport arrival and departure transfer operator based in Livingstone serving hotel guests and group travellers.',
@@ -1777,6 +1818,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Livingstone',
     locations: ['Livingstone'],
     coordinates: spreadCoords('LivingstoneAirport' in HUB_COORDS ? 'LivingstoneAirport' : 'Livingstone Airport', 5),
+    imageUrl: '/src/assets/images/zambia_airport_shuttle_1796831955609.jpg',
     visualVehicleKind: 'shuttle',
     shortDescription:
       'Pre-arranged airport shuttles and private resort transfers operating from Livingstone Airport to area hotels.',
@@ -1837,6 +1879,7 @@ export const TRANSPORT_PROVIDERS_DATABASE: TransportProviderRecord[] = [
     locationLabel: 'Lusaka',
     locations: ['Lusaka'],
     coordinates: spreadCoords('Lusaka Airport', 5),
+    imageUrl: '/src/assets/images/proflight_domestic_aircraft_lusaka_1796664433522.jpg',
     visualVehicleKind: 'airliner',
     shortDescription:
       'Lusaka-based Zambian passenger carrier serving domestic commercial routes and regional charter links.',

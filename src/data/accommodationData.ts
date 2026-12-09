@@ -2138,7 +2138,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Best Value #50 in Zambia',
       'Outdoor pool, air-conditioned rooms, and Livingstone Airport access',
     ],
-    images: [],
+    images: ['/src/assets/images/bed_and_breakfast_garden_1796403805370.jpg'],
   },
   {
     id: 'stay-lake-kariba-inns',
@@ -3424,7 +3424,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     benefits: ['Mobile rate', 'Fully refundable', 'No prepayment needed'],
     description: 'Safari lodge near South Luangwa National Park providing accessible safari accommodation and tour bookings.',
     highlights: ['South Luangwa safari location', 'Best Value #91 in Zambia', 'Mobile rate with full flexibility'],
-    images: [],
+    images: ['/src/assets/images/hotels/p2_chinzombo.jpg'],
   },
   {
     id: 'stay-nsofu-lodge',
@@ -5425,7 +5425,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Mobile rate available on indicative nightly stay',
       'Thatch-and-stone chalets ~13 km from Victoria Falls',
     ],
-    images: [],
+    images: ['/src/assets/images/batoka_gorge_lodge_1796831954929.jpg'],
   },
   {
     id: 'stay-the-ace-hotel',
@@ -5542,7 +5542,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Luangwa Riverfront location near Mfuwe main gate',
       'Riverside chalets with swimming pool and wildlife views',
     ],
-    images: [],
+    images: ['/src/assets/images/luangwa_river_lodge_1796831955452.jpg'],
   },
   {
     id: 'stay-morning-mist-lodge',
@@ -5600,7 +5600,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Elevated game-viewing decks along the Luangwa River',
       'River-view chalets and luxury safari tents',
     ],
-    images: [],
+    images: ['/src/assets/images/riverside_bush_camp_1796398726508.jpg'],
   },
   {
     id: 'stay-tabonina-apartments',
@@ -8621,7 +8621,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     benefits: [],
     description: '3-star Hostel in Lusaka rated 3.4/5 across 84 traveller reviews.',
     highlights: ['3-Star Hostel in Lusaka', 'Rated 3.4/5 from 84 reviews', 'Best Value #159'],
-    images: [],
+    images: ['/src/assets/images/village_backpackers_cafe_1796405025939.jpg'],
   },
   {
     id: 'stay-lusaka-199-eight-reedbuck-hotel',
@@ -11950,7 +11950,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Caroline Garcia',
     description: '4-Star All-Inclusive Lodge in Livingstone rated 4.8/5 across 250 traveller reviews.',
     highlights: ['4-Star Lodge in Livingstone', 'All inclusive', 'Rated 4.8/5 from 250 reviews', 'Best Value #45'],
-    images: [],
+    images: ['/src/assets/images/lodge_zambezi_safari_1795960068640.jpg'],
   },
   {
     id: 'stay-livingstone-46-islands-of-siankaba',
@@ -12170,7 +12170,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Sean Dee',
     description: 'Lodge in Livingstone with breakfast included, rated 4.8/5 across 102 traveller reviews.',
     highlights: ['Lodge in Livingstone', 'Breakfast included', 'Rated 4.8/5 from 102 reviews', 'Best Value #53'],
-    images: [],
+    images: ['/src/assets/images/zambezi_dusk_luxury_lodge_1796404999940.jpg'],
   },
   {
     id: 'stay-livingstone-54-olgas-the-italian-corner',
@@ -12199,7 +12199,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Donna_Machiya',
     description: '3-Star Cabin/Campground in Livingstone with breakfast included, rated 4.2/5 across 145 traveller reviews.',
     highlights: ['3-Star Cabin/Campground in Livingstone', 'Breakfast included', 'Rated 4.2/5 from 145 reviews', 'Best Value #54'],
-    images: [],
+    images: ['/src/assets/images/restaurants/olgas_main.jpg'],
   },
   {
     id: 'stay-livingstone-56-pumulani-livingstone',
@@ -12495,7 +12495,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Prayagha S',
     description: 'Bed and Breakfast in Livingstone rated 4.4/5 across 189 traveller reviews.',
     highlights: ['Bed and Breakfast in Livingstone', 'Rated 4.4/5 from 189 reviews', 'Best Value #68'],
-    images: [],
+    images: ['/src/assets/images/mukuni_villas_livingstone_1796404985924.jpg'],
   },
   {
     id: 'stay-livingstone-69-bushbuck-river-house',
@@ -12521,7 +12521,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Sithembisiwe N',
     description: '3-Star Bed and Breakfast in Livingstone rated 4.8/5 across 164 traveller reviews.',
     highlights: ['3-Star Bed and Breakfast in Livingstone', 'Rated 4.8/5 from 164 reviews', 'Best Value #69'],
-    images: [],
+    images: ['/src/assets/images/verdi_lodge_chalet_1796404959926.jpg'],
   },
   {
     id: 'stay-livingstone-70-likute-guest-house',
@@ -12728,7 +12728,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Edward N',
     description: '3-Star Lodge in Livingstone with breakfast included, rated 4.0/5 across 78 traveller reviews.',
     highlights: ['3-Star Lodge in Livingstone', 'Breakfast included', 'Rated 4.0/5 from 78 reviews', 'Best Value #78'],
-    images: [],
+    images: ['/src/assets/images/hotels/49_maramba_river_lodge.jpg'],
   },
   {
     id: 'stay-livingstone-79-fallsview-apartments',
@@ -12986,7 +12986,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Yvette HB',
     description: '3-Star Lodge in Livingstone rated 4.7/5 across 278 traveller reviews.',
     highlights: ['3-Star Lodge in Livingstone', 'Rated 4.7/5 from 278 reviews', 'Best Value #88'],
-    images: [],
+    images: ['/src/assets/images/boutique_villa_lodge_1796403790825.jpg'],
   },
   {
     id: 'stay-livingstone-89-livingstone-holiday-home',
@@ -13323,7 +13323,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'Micheljane',
     description: '3-Star Lodge in Livingstone rated 4.5/5 across 54 traveller reviews.',
     highlights: ['3-Star Lodge in Livingstone', 'Rated 4.5/5 from 54 reviews', 'Best Value #101'],
-    images: [],
+    images: ['/src/assets/images/safari_cottage_chalet_1796403830960.jpg'],
   },
   {
     id: 'stay-livingstone-102-warm-harbor-hotel',
@@ -13457,7 +13457,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
     reviewerName: 'schleggermaul',
     description: '3-Star Guest house in Livingstone with breakfast included, rated 4.5/5 across 398 traveller reviews.',
     highlights: ['3-Star Guest house in Livingstone', 'Breakfast included', 'Rated 4.5/5 from 398 reviews', 'Best Value #106'],
-    images: [],
+    images: ['/src/assets/images/boutique_guesthouse_garden_1796398726282.jpg'],
   },
   {
     id: 'stay-livingstone-107-peregrines-nest-bushcamp',
@@ -18496,7 +18496,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.6 / 5 across 335 guest reviews',
       'Riverside chalets, bush camp & guided game drives',
     ],
-    images: [],
+    images: ['/src/assets/images/accommodation_campsite_lodge_1795999573027.jpg'],
   },
   {
     id: 'stay-sl-5-tafika-camp',
@@ -18555,7 +18555,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.8 / 5 across 54 guest reviews',
       'Elevated tented camp with star-bed sleep-out decks',
     ],
-    images: [],
+    images: ['/src/assets/images/camp_south_luangwa_1795960068206.jpg'],
   },
   {
     id: 'stay-sl-7-bilimungwe-bushcamp',
@@ -18643,7 +18643,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 90 guest reviews',
       'Seasonal Meru-style eco-tented camp with Gavin Opie Safaris',
     ],
-    images: [],
+    images: ['/src/assets/images/hotels/p2_flatdogs_camp.jpg'],
   },
   {
     id: 'stay-sl-10-zikomo-safari-lodge',
@@ -18672,7 +18672,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.8 / 5 across 171 guest reviews',
       'Handcrafted riverside chalets overlooking the Nsefu sector',
     ],
-    images: [],
+    images: ['/src/assets/images/luangwa_river_lodge_1796831955452.jpg'],
   },
   {
     id: 'stay-sl-11-nsefu-camp',
@@ -18702,7 +18702,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.7 / 5 across 111 guest reviews',
       'Historic 1950s safari camp by Robin Pope Safaris in Nsefu',
     ],
-    images: [],
+    images: ['/src/assets/images/luxury_safari_lodge_1796398725472.jpg'],
   },
   {
     id: 'stay-sl-13-robin-pope-safaris',
@@ -18731,7 +18731,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 109 guest reviews',
       'Specialist guided walking and game drive safaris',
     ],
-    images: [],
+    images: ['/src/assets/images/hotels/p2_chiawa_camp.jpg'],
   },
   {
     id: 'stay-sl-14-mikango-safari',
@@ -18820,7 +18820,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 141 guest reviews',
       'Elevated stilted treehouse chalets overlooking the Luangwa River',
     ],
-    images: [],
+    images: ['/src/assets/images/riverside_bush_camp_1796398726508.jpg'],
   },
   {
     id: 'stay-sl-17-tena-tena-camp',
@@ -18849,7 +18849,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.7 / 5 across 121 guest reviews',
       'Remote mahogany grove tented camp in the Nsefu Sector',
     ],
-    images: [],
+    images: ['/src/assets/images/hotels/44_mopani_safari_lodge.jpg'],
   },
   {
     id: 'stay-sl-18-time-tide-kakuli',
@@ -18878,7 +18878,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 86 guest reviews',
       'Classic Time + Tide tented camp above the Luangwa Riverbank',
     ],
-    images: [],
+    images: ['/src/assets/images/hotels/58_zambezi_ultima_lodge.jpg'],
   },
   {
     id: 'stay-sl-19-kafunta-river-lodge',
@@ -18937,7 +18937,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 72 guest reviews',
       'Intimate Time + Tide walking safari camp in deep wilderness',
     ],
-    images: [],
+    images: ['/src/assets/images/safari_cottage_chalet_1796403830960.jpg'],
   },
   {
     id: 'stay-sl-22-chindeni-bushcamp',
@@ -18966,7 +18966,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 232 guest reviews',
       'Elevated tented suites beside the Chindeni oxbow lagoon',
     ],
-    images: [],
+    images: ['/src/assets/images/luangwa_river_lodge_1796831955452.jpg'],
   },
   {
     id: 'stay-sl-23-shenton-safaris-kaingo-camp',
@@ -19083,7 +19083,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 201 guest reviews',
       'Open-fronted stone and timber chalets beside the Kapamba River',
     ],
-    images: [],
+    images: ['/src/assets/images/camp_south_luangwa_1795960068206.jpg'],
   },
   {
     id: 'stay-sl-27-luangwa-river-camp',
@@ -19112,7 +19112,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.7 / 5 across 119 guest reviews',
       'Intimate five-suite river camp overlooking the Luangwa River',
     ],
-    images: [],
+    images: ['/src/assets/images/riverside_bush_camp_1796398726508.jpg'],
   },
   {
     id: 'stay-sl-28-njobvu-safari',
@@ -19170,7 +19170,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Rated 4.9 / 5 across 112 guest reviews',
       'Shenton Safaris walking bushcamp with waterhole hide and star bed',
     ],
-    images: [],
+    images: ['/src/assets/images/accommodation_campsite_lodge_1795999573027.jpg'],
   },
   {
     id: 'stay-sl-add-chikunto-safari-lodge',
@@ -19200,7 +19200,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Intimate five-suite riverside safari lodge inside the park',
       'Guided walking safaris, night drives, and stargazing deck',
     ],
-    images: [],
+    images: ['/src/assets/images/hotels/p2_chinzombo.jpg'],
   },
   {
     id: 'stay-sl-add-nkwali-camp',
@@ -19230,7 +19230,7 @@ export const ACCOMMODATION_DATABASE: AccommodationProperty[] = [
       'Open-air bamboo and thatch chalets along the Luangwa River',
       'Private boat crossing into South Luangwa National Park',
     ],
-    images: [],
+    images: ['/src/assets/images/luxury_safari_lodge_1796398725472.jpg'],
   },
 ];
 
