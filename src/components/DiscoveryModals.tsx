@@ -597,12 +597,16 @@ export const ForumThreadModal: React.FC<ForumThreadModalProps> = ({
 interface DestinationModalProps {
   destination: DestinationHighlight | null;
   onClose: () => void;
+  onOpenDestinationHub: (destinationName: string) => void;
+  onPlanTripToDestination: (destinationName: string) => void;
   onExploreCityListings: (cityFilter: CityFilter) => void;
 }
 
 export const DestinationModal: React.FC<DestinationModalProps> = ({
   destination,
   onClose,
+  onOpenDestinationHub,
+  onPlanTripToDestination,
   onExploreCityListings,
 }) => {
   if (!destination) return null;
@@ -669,25 +673,40 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
             </ul>
           </div>
 
-          <div className="pt-3 border-t border-black/[0.08] flex items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2.5 rounded-full bg-[#F2F2F2] text-xs font-bold text-[#002B11] cursor-pointer"
-            >
-              Close
-            </button>
+          <div className="pt-3 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-2.5">
             <button
               type="button"
               onClick={() => {
                 onExploreCityListings(destination.filterCityMatch || 'All Zambia');
                 onClose();
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] text-[#002B11] hover:text-white font-display font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+              className="text-xs font-bold text-[#002B11]/70 hover:text-[#00AA6C] underline underline-offset-4 cursor-pointer"
             >
-              Filter Directory for {destination.name}
-              <ArrowRight className="w-4 h-4" />
+              Filter Directory
             </button>
+            <div className="flex flex-wrap items-center gap-2 ml-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  onPlanTripToDestination(destination.name);
+                  onClose();
+                }}
+                className="px-4 py-2.5 rounded-full bg-[#EDF8F3] hover:bg-[#DFF3EA] border border-[#00AA6C]/30 text-xs font-bold text-[#002B11] cursor-pointer"
+              >
+                Plan a Trip Here
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenDestinationHub(destination.name);
+                  onClose();
+                }}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] text-[#002B11] hover:text-white font-display font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+              >
+                Explore {destination.name}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

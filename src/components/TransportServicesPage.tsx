@@ -1668,7 +1668,7 @@ export const TransportServicesPage: React.FC<TransportServicesPageProps> = ({
                                   )}
                               </div>
 
-                              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#34E0A1] group-hover:bg-[#00AA6C] text-[#002B11] group-hover:text-white text-xs font-extrabold transition-colors">
+                              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#34E0A1] group-hover:bg-[#00AA6C] text-[#002B11] group-hover:text-white text-xs font-extrabold transition-colors shrink-0">
                                 View Details
                               </span>
                             </div>

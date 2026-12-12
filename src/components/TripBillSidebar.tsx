@@ -47,6 +47,7 @@ interface TripBillSidebarProps {
   onClearTrip: () => void;
   onLoadSampleTrip: () => void;
   onProceedToCheckout: () => void;
+  onOpenFullPlanner?: () => void;
   drawerOnly?: boolean;
 }
 
@@ -84,6 +85,7 @@ export const TripBillSidebar: React.FC<TripBillSidebarProps> = ({
   onClearTrip,
   onLoadSampleTrip,
   onProceedToCheckout,
+  onOpenFullPlanner,
   drawerOnly = false,
 }) => {
   const [promoInput, setPromoInput] = useState('');
@@ -379,14 +381,28 @@ export const TripBillSidebar: React.FC<TripBillSidebarProps> = ({
           </div>
         </div>
 
-        <button
-          type="button"
-          disabled={items.length === 0}
-          onClick={onProceedToCheckout}
-          className="w-full py-3.5 px-4 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] disabled:bg-[#E5E5E5] disabled:text-[#002B11]/40 text-[#002B11] hover:text-white font-display font-bold text-sm transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002B11]"
-        >
-          Proceed to Book &amp; Generate Invoice
-        </button>
+        <div className="space-y-2">
+          {onOpenFullPlanner && (
+            <button
+              type="button"
+              onClick={() => {
+                onCloseMobile();
+                onOpenFullPlanner();
+              }}
+              className="w-full py-2.5 px-4 rounded-full bg-[#002B11] hover:bg-[#003D18] text-white font-display font-bold text-xs transition-colors duration-150 cursor-pointer"
+            >
+              Open Full Trip Planner &amp; Budget
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={items.length === 0}
+            onClick={onProceedToCheckout}
+            className="w-full py-3 px-4 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] disabled:bg-[#E5E5E5] disabled:text-[#002B11]/40 text-[#002B11] hover:text-white font-display font-bold text-sm transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002B11]"
+          >
+            Submit Coordinated Booking Request
+          </button>
+        </div>
       </div>
     </div>
   );

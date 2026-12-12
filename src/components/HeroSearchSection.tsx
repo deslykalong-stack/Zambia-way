@@ -4,6 +4,7 @@ import {
   Binoculars,
   Building2,
   Calendar,
+  CalendarCheck,
   Car,
   Check,
   ChevronDown,
@@ -13,6 +14,7 @@ import {
   Globe,
   Landmark,
   LayoutGrid,
+  Luggage,
   MapPin,
   Minus,
   Mountain,
@@ -48,6 +50,8 @@ interface HeroSearchSectionProps {
   onClearFilters: () => void;
   categoryCounts: Record<CategoryFilter, number>;
   nightsCount: number;
+  onOpenTripPlanner?: () => void;
+  onOpenBookingsDashboard?: () => void;
 }
 
 const CATEGORY_ICON_MAP: Record<
@@ -83,7 +87,12 @@ export const HeroSearchSection: React.FC<HeroSearchSectionProps> = ({
   onClearFilters,
   categoryCounts,
   nightsCount,
+  onOpenTripPlanner,
+  onOpenBookingsDashboard,
 }) => {
+  const [activeMobilePillar, setActiveMobilePillar] = useState<
+    'discover' | 'plan' | 'book'
+  >('discover');
   const [isDestOpen, setIsDestOpen] = useState(false);
   const destDropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -191,7 +200,68 @@ export const HeroSearchSection: React.FC<HeroSearchSectionProps> = ({
 
   return (
     <section id="top" className="no-print bg-white border-b border-black/[0.06]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-6 pb-8">
+        {/* Mobile Three-Pillar Compact Bar (above YOUR GATEWAY TO ZAMBIA, outside the hero picture) */}
+        {(onOpenTripPlanner || onOpenBookingsDashboard) && (
+          <nav
+            aria-label="ZambiaWay travel pillars"
+            className="sm:hidden grid grid-cols-3 gap-1.5 bg-[#F8F9F4] rounded-xl p-1 mb-3"
+          >
+            <button
+              type="button"
+              aria-pressed={activeMobilePillar === 'discover'}
+              onClick={() => {
+                setActiveMobilePillar('discover');
+                document
+                  .getElementById('catalog-section')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className={`min-w-0 flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D583C] ${
+                activeMobilePillar === 'discover'
+                  ? 'bg-[#1D583C] text-white'
+                  : 'bg-white/80 text-[#184530] hover:bg-white'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9} />
+              <span className="truncate">Discover</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={activeMobilePillar === 'plan'}
+              onClick={() => {
+                setActiveMobilePillar('plan');
+                onOpenTripPlanner?.();
+              }}
+              className={`min-w-0 flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D583C] ${
+                activeMobilePillar === 'plan'
+                  ? 'bg-[#1D583C] text-white'
+                  : 'bg-white/80 text-[#184530] hover:bg-white'
+              }`}
+            >
+              <Luggage className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9} />
+              <span className="truncate">Plan Trip</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={activeMobilePillar === 'book'}
+              onClick={() => {
+                setActiveMobilePillar('book');
+                onOpenBookingsDashboard?.();
+              }}
+              className={`min-w-0 flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D583C] ${
+                activeMobilePillar === 'book'
+                  ? 'bg-[#1D583C] text-white'
+                  : 'bg-white/80 text-[#184530] hover:bg-white'
+              }`}
+            >
+              <CalendarCheck className="w-3.5 h-3.5 shrink-0" strokeWidth={1.9} />
+              <span className="truncate">Book Trip</span>
+            </button>
+          </nav>
+        )}
+
         {/* Hero Banner */}
         <div className="relative rounded-2xl overflow-hidden bg-[#002B11] min-h-[260px] sm:min-h-[300px] flex flex-col justify-end">
           <img

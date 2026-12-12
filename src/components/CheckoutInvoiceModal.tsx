@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
-  CheckCircle2,
+  ArrowRight,
+  Clock,
   Mail,
   Phone,
   Printer,
@@ -10,7 +11,8 @@ import {
 } from 'lucide-react';
 import { CATEGORY_LABELS, CATEGORY_ORDER } from '../data/catalog';
 import {
-  BookingConfirmation,
+  CoordinatedBookingRequest,
+  CustomTripExpense,
   PromoCodeState,
   TravelerDetails,
   TripItem,
@@ -19,6 +21,7 @@ import {
 interface CheckoutInvoiceModalProps {
   isOpen: boolean;
   items: TripItem[];
+  customExpenses?: CustomTripExpense[];
   subtotal: number;
   promo: PromoCodeState | null;
   discountAmount: number;
@@ -30,21 +33,15 @@ interface CheckoutInvoiceModalProps {
     email: string;
   } | null;
   onClose: () => void;
+  onSubmitBookingRequest: (traveler: TravelerDetails) => CoordinatedBookingRequest;
+  onOpenBookingsDashboard: () => void;
   onCompleteNewTrip: () => void;
 }
-
-const generateBookingRef = (): string => {
-  const num = Math.floor(1000 + Math.random() * 9000);
-  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const suffix =
-    letters[Math.floor(Math.random() * letters.length)] +
-    letters[Math.floor(Math.random() * letters.length)];
-  return `ZMW-2026-${num}${suffix}`;
-};
 
 export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
   isOpen,
   items,
+  customExpenses = [],
   subtotal,
   promo,
   discountAmount,
@@ -53,6 +50,8 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
   grandTotal,
   defaultTraveler,
   onClose,
+  onSubmitBookingRequest,
+  onOpenBookingsDashboard,
   onCompleteNewTrip,
 }) => {
   const [traveler, setTraveler] = useState<TravelerDetails>({
@@ -62,7 +61,8 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
     flightOrNotes: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof TravelerDetails, string>>>({});
-  const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
+  const [submittedRequest, setSubmittedRequest] =
+    useState<CoordinatedBookingRequest | null>(null);
 
   useEffect(() => {
     if (!isOpen || !defaultTraveler) return;
@@ -75,14 +75,14 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
 
   if (!isOpen) return null;
 
-  const validateAndConfirm = (e: React.FormEvent) => {
+  const validateAndSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Partial<Record<keyof TravelerDetails, string>> = {};
     if (!traveler.fullName.trim()) {
       nextErrors.fullName = 'Please enter the primary traveler’s full name.';
     }
     if (!traveler.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(traveler.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address for your receipt.';
+      nextErrors.email = 'Please enter a valid email address for your booking request.';
     }
     if (!traveler.phone.trim() || traveler.phone.trim().length < 7) {
       nextErrors.phone = 'Please enter a contact phone or WhatsApp number.';
@@ -91,34 +91,17 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const now = new Date();
-    setConfirmation({
-      referenceNumber: generateBookingRef(),
-      bookedAt: now.toLocaleString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
-      traveler: {
-        fullName: traveler.fullName.trim(),
-        email: traveler.email.trim(),
-        phone: traveler.phone.trim(),
-        flightOrNotes: traveler.flightOrNotes.trim(),
-      },
-      items: [...items],
-      subtotal,
-      discountAmount,
-      promoCodeApplied: promo?.code || null,
-      taxRatePercent,
-      taxAmount,
-      grandTotal,
+    const created = onSubmitBookingRequest({
+      fullName: traveler.fullName.trim(),
+      email: traveler.email.trim(),
+      phone: traveler.phone.trim(),
+      flightOrNotes: traveler.flightOrNotes.trim(),
     });
+    setSubmittedRequest(created);
   };
 
   const handleCloseModal = () => {
-    setConfirmation(null);
+    setSubmittedRequest(null);
     onClose();
   };
 
@@ -127,7 +110,7 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
   };
 
   const handleFinishAndReset = () => {
-    setConfirmation(null);
+    setSubmittedRequest(null);
     setTraveler({ fullName: '', email: '', phone: '', flightOrNotes: '' });
     onCompleteNewTrip();
   };
@@ -147,14 +130,14 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
               id="checkout-modal-title"
               className="text-lg sm:text-xl font-display font-bold text-[#002B11]"
             >
-              {confirmation
-                ? 'Official Trip Booking Confirmation'
-                : 'Complete Your All-in-One Trip Booking'}
+              {submittedRequest
+                ? 'Coordinated Booking Request Submitted'
+                : 'Submit Coordinated Trip Booking Request'}
             </h2>
             <p className="text-xs text-[#002B11]/60">
-              {confirmation
-                ? `Reference ${confirmation.referenceNumber} · Save or print your itemized invoice below`
-                : 'Enter primary traveler details to lock in rates and generate your official invoice'}
+              {submittedRequest
+                ? `Request Ref ${submittedRequest.requestRef} · Track supplier confirmations & quotes in My Bookings`
+                : 'ZambiaWay forwards your itemized Trip Bill to each supplier for confirmation and final quotation'}
             </p>
           </div>
 
@@ -170,9 +153,9 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto thin-scrollbar p-6 sm:p-8 print-only-container">
-          {!confirmation ? (
+          {!submittedRequest ? (
             /* STEP 1: Traveler Form + Compact Bill Summary */
-            <form onSubmit={validateAndConfirm} className="space-y-6" noValidate>
+            <form onSubmit={validateAndSubmit} className="space-y-6" noValidate>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                 {/* Traveler Form */}
                 <div className="md:col-span-7 space-y-4">
@@ -298,11 +281,29 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                         </span>
                       </div>
                     ))}
+                    {customExpenses.map((exp) => (
+                      <div
+                        key={exp.id}
+                        className="flex items-start justify-between gap-2 text-xs pb-2 border-b border-black/[0.06] last:border-b-0"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-semibold text-[#002B11] truncate">
+                            {exp.title}
+                          </div>
+                          <div className="text-[11px] text-[#002B11]/60">
+                            {exp.categoryLabel} · {exp.quantity}x
+                          </div>
+                        </div>
+                        <span className="font-mono font-bold text-[#002B11] tabular-nums shrink-0">
+                          ${(exp.unitPrice * exp.quantity).toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
                   </div>
 
                   <div className="pt-3 border-t border-black/10 space-y-1.5 text-xs">
                     <div className="flex justify-between text-[#002B11]/75">
-                      <span>Subtotal</span>
+                      <span>Estimated Subtotal</span>
                       <span className="font-mono tabular-nums">${subtotal.toFixed(2)}</span>
                     </div>
                     {discountAmount > 0 && (
@@ -319,7 +320,7 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                     </div>
                     <div className="pt-2 border-t border-black/10 flex items-baseline justify-between">
                       <span className="text-sm font-display font-bold text-[#002B11]">
-                        Total Due
+                        Estimated Total
                       </span>
                       <span className="text-xl font-display font-extrabold text-[#002B11] tabular-nums">
                         ${grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -332,7 +333,7 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
               <div className="pt-4 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-[#002B11]/65">
                   <ShieldCheck className="w-4 h-4 text-[#00AA6C]" />
-                  Instant itemized booking confirmation &amp; VAT receipt
+                  Request submitted for supplier confirmation &amp; final quotation
                 </span>
 
                 <div className="flex items-center gap-2.5 ml-auto">
@@ -347,15 +348,15 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                     type="submit"
                     className="px-6 py-3 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] text-[#002B11] hover:text-white font-display font-bold text-sm transition-colors cursor-pointer"
                   >
-                    Confirm &amp; Generate Official Invoice
+                    Submit Coordinated Booking Request
                   </button>
                 </div>
               </div>
             </form>
           ) : (
-            /* STEP 2: Official Printable Booking Confirmation & Receipt */
+            /* STEP 2: Coordinated Booking Request Submitted Summary */
             <div className="space-y-6">
-              {/* Official Invoice Masthead */}
+              {/* Official Request Masthead */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b-2 border-[#002B11]">
                 <div>
                   <div className="flex items-center gap-2">
@@ -371,20 +372,21 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                     </span>
                   </div>
                   <p className="text-xs text-[#002B11]/65 mt-1">
-                    All-in-One Travel Booking Receipt · Livingstone · Lusaka · South Luangwa
+                    Coordinated Booking Request · {submittedRequest.tripMeta.startingLocation} →{' '}
+                    {submittedRequest.tripMeta.destination}
                   </p>
                 </div>
 
                 <div className="sm:text-right">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00AA6C]">
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Booking Confirmed</span>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{submittedRequest.overallStatus}</span>
                   </div>
-                  <div className="text-base font-mono font-bold text-[#002B11] mt-0.5 tabular-nums">
-                    Ref: {confirmation.referenceNumber}
+                  <div className="text-base font-mono font-bold text-[#002B11] mt-1 tabular-nums">
+                    Ref: {submittedRequest.requestRef}
                   </div>
                   <div className="text-[11px] text-[#002B11]/60">
-                    Issued: {confirmation.bookedAt}
+                    Submitted: {submittedRequest.submittedAt}
                   </div>
                 </div>
               </div>
@@ -396,15 +398,15 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                     Lead Traveler
                   </span>
                   <span className="font-bold text-[#002B11] text-sm">
-                    {confirmation.traveler.fullName}
+                    {submittedRequest.traveler.fullName}
                   </span>
                 </div>
                 <div>
                   <span className="block text-[11px] font-semibold text-[#002B11]/55">
-                    Confirmation Email
+                    Coordination Email
                   </span>
                   <span className="font-semibold text-[#002B11]">
-                    {confirmation.traveler.email}
+                    {submittedRequest.traveler.email}
                   </span>
                 </div>
                 <div>
@@ -412,41 +414,40 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                     Contact Phone
                   </span>
                   <span className="font-semibold text-[#002B11] tabular-nums">
-                    {confirmation.traveler.phone}
+                    {submittedRequest.traveler.phone}
                   </span>
                 </div>
-                {confirmation.traveler.flightOrNotes && (
+                {submittedRequest.traveler.flightOrNotes && (
                   <div className="sm:col-span-3 pt-2 border-t border-black/[0.06]">
                     <span className="text-[11px] font-semibold text-[#002B11]/55 mr-1.5">
                       Itinerary Notes:
                     </span>
                     <span className="text-[#002B11]/85">
-                      {confirmation.traveler.flightOrNotes}
+                      {submittedRequest.traveler.flightOrNotes}
                     </span>
                   </div>
                 )}
               </div>
 
-              {/* Itemized Invoice Table Grouped by Directory Category */}
+              {/* Itemized Per-Supplier Requests Table */}
               <div className="space-y-4">
                 <h3 className="text-sm font-display font-bold text-[#002B11]">
-                  Itemized Booking Breakdown
+                  Itemized Supplier Requests ({submittedRequest.supplierItems.length})
                 </h3>
 
                 <div className="border border-black/10 rounded-xl overflow-hidden">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-[#F2F2F2] text-[#002B11]/70 border-b border-black/10">
-                        <th className="py-2.5 px-3.5 font-semibold">Service &amp; Configuration</th>
+                        <th className="py-2.5 px-3.5 font-semibold">Supplier &amp; Service</th>
                         <th className="py-2.5 px-3 font-semibold">City</th>
-                        <th className="py-2.5 px-3 font-semibold text-right">Rate</th>
-                        <th className="py-2.5 px-3 font-semibold text-right">Qty</th>
-                        <th className="py-2.5 px-3.5 font-semibold text-right">Subtotal</th>
+                        <th className="py-2.5 px-3 font-semibold">Stage</th>
+                        <th className="py-2.5 px-3.5 font-semibold text-right">Est. Amount</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-black/[0.06]">
                       {CATEGORY_ORDER.map((category) => {
-                        const group = confirmation.items.filter(
+                        const group = submittedRequest.supplierItems.filter(
                           (item) => item.category === category
                         );
                         if (group.length === 0) return null;
@@ -455,33 +456,34 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                           <React.Fragment key={category}>
                             <tr className="bg-[#FAFAFA]">
                               <td
-                                colSpan={5}
+                                colSpan={4}
                                 className="py-1.5 px-3.5 text-[11px] font-bold text-[#00AA6C] uppercase tracking-wider"
                               >
                                 {CATEGORY_LABELS[category]}
                               </td>
                             </tr>
                             {group.map((item) => (
-                              <tr key={item.cartItemId}>
+                              <tr key={item.id}>
                                 <td className="py-2.5 px-3.5">
                                   <div className="font-bold text-[#002B11]">
                                     {item.title}
                                   </div>
                                   <div className="text-[11px] text-[#002B11]/60">
-                                    {item.configurationSummary}
+                                    {item.supplierReference} · {item.quantity}{' '}
+                                    {item.unitLabel}
+                                    {item.quantity > 1 ? 's' : ''} · {item.configurationSummary}
                                   </div>
                                 </td>
                                 <td className="py-2.5 px-3 text-[#002B11]/75 whitespace-nowrap">
                                   {item.city}
                                 </td>
-                                <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#002B11]/80 whitespace-nowrap">
-                                  ${item.unitPrice}/{item.unitLabel}
-                                </td>
-                                <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#002B11] whitespace-nowrap">
-                                  {item.quantity}
+                                <td className="py-2.5 px-3 whitespace-nowrap">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#F2F2F2] text-[10px] font-bold text-[#002B11]">
+                                    {item.bookingStatus}
+                                  </span>
                                 </td>
                                 <td className="py-2.5 px-3.5 text-right font-mono font-bold tabular-nums text-[#002B11] whitespace-nowrap">
-                                  ${(item.unitPrice * item.quantity).toLocaleString(undefined, {
+                                  ${item.estimatedAmount.toLocaleString(undefined, {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 2,
                                   })}
@@ -496,40 +498,40 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                 </div>
               </div>
 
-              {/* Totals Summary Box */}
+              {/* Financial Summary Box */}
               <div className="flex justify-end">
                 <div className="w-full sm:w-80 space-y-2 text-xs p-4 rounded-xl bg-[#F2F2F2]/70 border border-black/[0.08]">
-                  <div className="flex justify-between text-[#002B11]/75">
-                    <span>Subtotal</span>
-                    <span className="font-mono font-semibold tabular-nums">
-                      ${confirmation.subtotal.toFixed(2)}
-                    </span>
-                  </div>
-                  {confirmation.discountAmount > 0 && (
+                  {submittedRequest.discountAmount > 0 && (
                     <div className="flex justify-between text-[#00AA6C] font-semibold">
-                      <span>Promo ({confirmation.promoCodeApplied})</span>
+                      <span>Promo ({submittedRequest.promoCodeApplied})</span>
                       <span className="font-mono tabular-nums">
-                        -${confirmation.discountAmount.toFixed(2)}
+                        -${submittedRequest.discountAmount.toFixed(2)}
                       </span>
                     </div>
                   )}
                   <div className="flex justify-between text-[#002B11]/75">
                     <span>
-                      Taxes &amp; Tourism Levy ({confirmation.taxRatePercent}%)
+                      Taxes &amp; Tourism Levy ({submittedRequest.taxRatePercent}%)
                     </span>
                     <span className="font-mono font-semibold tabular-nums">
-                      ${confirmation.taxAmount.toFixed(2)}
+                      ${submittedRequest.taxAmount.toFixed(2)}
                     </span>
                   </div>
                   <div className="pt-2.5 border-t border-black/15 flex items-baseline justify-between">
                     <span className="text-sm font-display font-bold text-[#002B11]">
-                      Grand Total
+                      Estimated Total
                     </span>
                     <span className="text-xl font-display font-extrabold text-[#002B11] tabular-nums">
-                      ${confirmation.grandTotal.toLocaleString(undefined, {
+                      ${submittedRequest.estimatedTotal.toLocaleString(undefined, {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-[11px] text-[#002B11]/65 pt-1">
+                    <span>Amount Paid So Far</span>
+                    <span className="font-mono font-bold text-[#002B11] tabular-nums">
+                      $0.00 (Pay once supplier quote is ready)
                     </span>
                   </div>
                 </div>
@@ -542,24 +544,28 @@ export const CheckoutInvoiceModal: React.FC<CheckoutInvoiceModalProps> = ({
                   onClick={handleFinishAndReset}
                   className="px-4 py-2.5 rounded-full text-xs font-semibold text-[#002B11]/75 hover:bg-[#F2F2F2] cursor-pointer"
                 >
-                  Start a New Trip
+                  Clear &amp; Start New Trip
                 </button>
 
-                <div className="flex items-center gap-2.5 ml-auto">
-                  <button
-                    type="button"
-                    onClick={handleCloseModal}
-                    className="px-4 py-2.5 rounded-full border border-black/15 text-xs font-semibold text-[#002B11] hover:bg-[#F2F2F2] cursor-pointer"
-                  >
-                    Keep Editing Trip
-                  </button>
+                <div className="flex flex-wrap items-center gap-2.5 ml-auto">
                   <button
                     type="button"
                     onClick={handlePrintInvoice}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#002B11] hover:bg-[#003D18] text-white text-xs sm:text-sm font-display font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-black/15 text-xs font-bold text-[#002B11] hover:bg-[#F2F2F2] cursor-pointer"
                   >
-                    <Printer className="w-4 h-4 text-[#34E0A1]" />
-                    <span>Print / Save PDF Invoice</span>
+                    <Printer className="w-4 h-4 text-[#00AA6C]" />
+                    <span>Print Request</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleCloseModal();
+                      onOpenBookingsDashboard();
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] text-[#002B11] hover:text-white text-xs sm:text-sm font-display font-bold transition-colors cursor-pointer"
+                  >
+                    <span>Track in My Bookings</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>

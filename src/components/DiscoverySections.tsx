@@ -86,6 +86,8 @@ interface DiscoverySectionsProps {
   onOpenRestaurantsPage: () => void;
   onSelectRestaurant: (restaurant: RestaurantEntry) => void;
   onOpenTransportPage?: () => void;
+  onOpenTripPlanner?: () => void;
+  onOpenBookingsDashboard?: () => void;
   activeCategory?: CategoryFilter;
   onSelectCategory?: (category: CategoryFilter) => void;
 }
@@ -1149,6 +1151,8 @@ export const DiscoverySections: React.FC<DiscoverySectionsProps> = ({
   onOpenRestaurantsPage,
   onSelectRestaurant,
   onOpenTransportPage,
+  onOpenTripPlanner,
+  onOpenBookingsDashboard,
   activeCategory,
   onSelectCategory,
 }) => {
@@ -1378,7 +1382,7 @@ export const DiscoverySections: React.FC<DiscoverySectionsProps> = ({
       {/* SECTION 2: ESSENTIALS */}
       <section
         aria-labelledby="essentials-heading"
-        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 border-b border-black/[0.06]"
+        className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-8 lg:pb-10 border-b border-black/[0.06]"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
@@ -1452,6 +1456,89 @@ export const DiscoverySections: React.FC<DiscoverySectionsProps> = ({
           </div>
         </div>
       </section>
+
+      {/* THREE-PILLAR PLATFORM GATEWAY (Tablet & Desktop; Mobile bar sits above Hero image) */}
+      {(onOpenTripPlanner || onOpenBookingsDashboard) && (
+        <section
+          aria-label="ZambiaWay Three-Pillar Travel Workflow"
+          className="hidden sm:block bg-[#F6F8F7] border-b border-black/[0.06]"
+        >
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-6">
+            {/* Tablet (compact side-by-side) & Desktop (existing three-card layout) */}
+            <div className="grid grid-cols-3 gap-3 lg:gap-4">
+              <div className="rounded-2xl bg-white border border-black/[0.08] p-3.5 lg:p-5 flex flex-col justify-between gap-2.5 lg:gap-3">
+                <div className="space-y-1">
+                  <div className="text-[10px] lg:text-[11px] font-bold uppercase tracking-wider text-[#00AA6C]">
+                    01 · Pillar One
+                  </div>
+                  <h2 className="text-sm md:text-base lg:text-lg font-display font-extrabold text-[#002B11]">
+                    DISCOVER ZAMBIA
+                  </h2>
+                  <p className="text-[11px] lg:text-xs text-[#002B11]/70 leading-relaxed">
+                    Browse accommodations, restaurants, transport, safaris, attractions, and destination hubs across Zambia.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('places-to-stay-heading')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="inline-flex items-center gap-1.5 text-[11px] lg:text-xs font-bold text-[#002B11] hover:text-[#00AA6C] cursor-pointer self-start"
+                >
+                  Explore Zambia
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-black/[0.08] p-3.5 lg:p-5 flex flex-col justify-between gap-2.5 lg:gap-3">
+                <div className="space-y-1">
+                  <div className="text-[10px] lg:text-[11px] font-bold uppercase tracking-wider text-[#00AA6C]">
+                    02 · Pillar Two
+                  </div>
+                  <h2 className="text-sm md:text-base lg:text-lg font-display font-extrabold text-[#002B11]">
+                    PLAN YOUR TRIP
+                  </h2>
+                  <p className="text-[11px] lg:text-xs text-[#002B11]/70 leading-relaxed">
+                    Organise stays, transport, activities, dining, and custom expenses inside your dedicated Trip Bill workspace.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenTripPlanner}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 lg:px-4 lg:py-2 rounded-full bg-[#34E0A1] hover:bg-[#00AA6C] text-[#002B11] hover:text-white text-[11px] lg:text-xs font-extrabold transition-colors cursor-pointer self-start"
+                >
+                  Start Planning
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-black/[0.08] p-3.5 lg:p-5 flex flex-col justify-between gap-2.5 lg:gap-3">
+                <div className="space-y-1">
+                  <div className="text-[10px] lg:text-[11px] font-bold uppercase tracking-wider text-[#00AA6C]">
+                    03 · Pillar Three
+                  </div>
+                  <h2 className="text-sm md:text-base lg:text-lg font-display font-extrabold text-[#002B11]">
+                    BOOK YOUR TRIP
+                  </h2>
+                  <p className="text-[11px] lg:text-xs text-[#002B11]/70 leading-relaxed">
+                    Submit your Trip Bill for coordinated supplier availability checks, itemized quotations, and payment tracking.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenBookingsDashboard}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 lg:px-4 lg:py-2 rounded-full bg-[#002B11] hover:bg-[#003D18] text-white text-[11px] lg:text-xs font-extrabold transition-colors cursor-pointer self-start"
+                >
+                  Book Your Trip
+                  <ArrowRight className="w-3.5 h-3.5 text-[#34E0A1]" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* SECTION 3: PLACES TO STAY IN ZAMBIA (15 Properties Horizontal Carousel) */}
       <section

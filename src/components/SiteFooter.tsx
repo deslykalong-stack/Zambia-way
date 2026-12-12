@@ -10,6 +10,8 @@ interface SiteFooterProps {
   onChangeCountry: (country: string) => void;
   onSelectDirectoryCategory: (category: CategoryFilter) => void;
   onScrollToThingsToDo: () => void;
+  onOpenTripPlanner?: () => void;
+  onOpenBookingsDashboard?: () => void;
   onOpenInfoModal: (topic: FooterInfoTopic) => void;
 }
 
@@ -71,6 +73,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   onChangeCountry,
   onSelectDirectoryCategory,
   onScrollToThingsToDo,
+  onOpenTripPlanner,
+  onOpenBookingsDashboard,
   onOpenInfoModal,
 }) => {
   return (
@@ -146,6 +150,24 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
             >
               Cruises
             </button>
+            {onOpenTripPlanner && (
+              <button
+                type="button"
+                onClick={onOpenTripPlanner}
+                className="text-left text-white/85 hover:text-[#34E0A1] font-medium transition-colors cursor-pointer"
+              >
+                Trip Bill Planner
+              </button>
+            )}
+            {onOpenBookingsDashboard && (
+              <button
+                type="button"
+                onClick={onOpenBookingsDashboard}
+                className="text-left text-white/85 hover:text-[#34E0A1] font-medium transition-colors cursor-pointer"
+              >
+                My Bookings
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onOpenInfoModal(FOOTER_TOPICS['more'])}

@@ -224,3 +224,99 @@ export interface BookingConfirmation {
   taxAmount: number;
   grandTotal: number;
 }
+
+export interface TripPlannerMeta {
+  startingLocation: string;
+  destination: string;
+  arrivalDate: string;
+  departureDate: string;
+  adults: number;
+  children: number;
+  tripName: string;
+  notes: string;
+}
+
+export interface CustomTripExpense {
+  id: string;
+  title: string;
+  categoryLabel: string;
+  unitPrice: number;
+  quantity: number;
+  notes?: string;
+}
+
+export interface SavedTripPlan {
+  id: string;
+  name: string;
+  savedAt: string;
+  meta: TripPlannerMeta;
+  items: TripItem[];
+  customExpenses: CustomTripExpense[];
+  promo: PromoCodeState | null;
+  taxRatePercent: number;
+}
+
+export type BookingWorkflowStatus =
+  | 'Request Submitted'
+  | 'Awaiting Supplier Confirmation'
+  | 'Quotation Ready'
+  | 'Awaiting Customer Payment'
+  | 'Payment Received'
+  | 'Booking Confirmed'
+  | 'Booking Cancelled';
+
+export type AvailabilityStatus =
+  | 'Pending Check'
+  | 'Available'
+  | 'Limited Availability'
+  | 'On Request'
+  | 'Unavailable';
+
+export type PillarBookingGroup =
+  | 'accommodation'
+  | 'transport'
+  | 'tours-safaris'
+  | 'restaurants';
+
+export interface SupplierBookingItem {
+  id: string;
+  sourceItemId: string;
+  title: string;
+  supplierName: string;
+  city: string;
+  category: BookingCategory;
+  pillarBookingGroup: PillarBookingGroup;
+  date: string;
+  quantity: number;
+  unitLabel: string;
+  configurationSummary: string;
+  estimatedAmount: number;
+  quotedAmount: number | null;
+  confirmedAmount: number | null;
+  amountPaid: number;
+  availabilityStatus: AvailabilityStatus;
+  bookingStatus: BookingWorkflowStatus;
+  supplierReference: string;
+  supplierNote?: string;
+}
+
+export interface CoordinatedBookingRequest {
+  requestRef: string;
+  submittedAt: string;
+  lastUpdatedAt: string;
+  tripMeta: TripPlannerMeta;
+  traveler: TravelerDetails;
+  supplierItems: SupplierBookingItem[];
+  customExpenses: CustomTripExpense[];
+  promoCodeApplied: string | null;
+  discountAmount: number;
+  taxRatePercent: number;
+  taxAmount: number;
+  estimatedTotal: number;
+  quotedTotal: number | null;
+  confirmedTotal: number | null;
+  totalPaid: number;
+  outstandingBalance: number;
+  overallStatus: BookingWorkflowStatus;
+}
+

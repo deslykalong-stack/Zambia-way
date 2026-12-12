@@ -2,27 +2,36 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   BedDouble,
   Binoculars,
+  BookmarkCheck,
   Building2,
+  CalendarCheck,
   Car,
   Compass,
   Download,
   Globe,
+  Headphones,
   Heart,
   Info,
   Landmark,
   LayoutGrid,
+  ListChecks,
   LogIn,
   LogOut,
   MapPin,
+  PlusCircle,
   ReceiptText,
   Trees,
   Utensils,
+  Wallet,
   X,
 } from 'lucide-react';
 import { TravelerProfile } from './SignInModal';
 
 export type NavActionId =
   | 'home'
+  | 'discover-zambia'
+  | 'plan-your-trip'
+  | 'book-your-trip'
   | 'directory'
   | 'accommodation'
   | 'transport'
@@ -36,14 +45,27 @@ export type NavActionId =
   | 'transport-services'
   | 'wildlife'
   | 'cultural-heritage'
+  | 'create-trip'
   | 'trip-bill'
+  | 'my-itinerary'
+  | 'travel-budget'
+  | 'saved-trips'
   | 'saved-favourites'
-  | 'travel-information';
+  | 'travel-information'
+  | 'booking-accommodation'
+  | 'booking-transport'
+  | 'booking-safaris'
+  | 'booking-restaurants'
+  | 'my-bookings'
+  | 'booking-assistance';
 
 interface TopBarProps {
   activeNavId?: NavActionId;
+  activePillar?: 'discover' | 'plan' | 'book';
   itemCount: number;
   favouritesCount: number;
+  bookingsCount?: number;
+  savedTripsCount?: number;
   signedInUser: TravelerProfile | null;
   onOpenSignIn: () => void;
   onSignOut: () => void;
@@ -92,8 +114,11 @@ const getInitials = (name: string): string => {
 
 export const TopBar: React.FC<TopBarProps> = ({
   activeNavId,
+  activePillar = 'discover',
   itemCount,
   favouritesCount,
+  bookingsCount = 0,
+  savedTripsCount = 0,
   signedInUser,
   onOpenSignIn,
   onSignOut,
@@ -141,27 +166,24 @@ export const TopBar: React.FC<TopBarProps> = ({
     onNavigate(action);
   };
 
-  const mainNavItems: DrawerNavItem[] = [
-    { id: 'directory', label: 'Directory', icon: LayoutGrid },
-    { id: 'accommodation', label: 'Accommodation', icon: BedDouble },
-    { id: 'transport', label: 'Transport', icon: Car },
-    { id: 'safaris', label: 'Safaris', icon: Binoculars },
-    { id: 'dining', label: 'Dining', icon: Utensils },
-    { id: 'things-to-do', label: 'Things to Do', icon: Compass },
-  ];
-
-  const exploreItems: DrawerNavItem[] = [
+  const discoverZambiaItems: DrawerNavItem[] = [
     { id: 'popular-destinations', label: 'Popular Destinations', icon: Globe },
-    { id: 'places-to-stay', label: 'Places to Stay in Zambia', icon: Building2 },
-    { id: 'restaurants', label: 'Restaurants in Zambia', icon: Utensils },
-    { id: 'things-to-do-zambia', label: 'Things to Do in Zambia', icon: MapPin },
-    { id: 'transport-services', label: 'Transport Services in Zambia', icon: Car },
-    { id: 'wildlife', label: 'National Parks and Wildlife', icon: Trees },
+    { id: 'places-to-stay', label: 'Places to Stay', icon: Building2 },
+    { id: 'restaurants', label: 'Restaurants', icon: Utensils },
+    { id: 'things-to-do-zambia', label: 'Things to Do', icon: MapPin },
+    { id: 'transport-services', label: 'Transport Services', icon: Car },
+    { id: 'safaris', label: 'Safaris & Tours', icon: Binoculars },
+    { id: 'wildlife', label: 'National Parks', icon: Trees },
     { id: 'cultural-heritage', label: 'Cultural Heritage', icon: Landmark },
+    { id: 'directory', label: 'Full Directory', icon: LayoutGrid },
   ];
 
-  const travelToolItems: DrawerNavItem[] = [
-    { id: 'trip-bill', label: 'Trip Bill', icon: ReceiptText, badge: itemCount },
+  const planYourTripItems: DrawerNavItem[] = [
+    { id: 'create-trip', label: 'Create a Trip', icon: PlusCircle },
+    { id: 'trip-bill', label: 'My Trip Bill', icon: ReceiptText, badge: itemCount },
+    { id: 'my-itinerary', label: 'My Itinerary', icon: ListChecks },
+    { id: 'travel-budget', label: 'Travel Budget', icon: Wallet },
+    { id: 'saved-trips', label: 'Saved Trips', icon: BookmarkCheck, badge: savedTripsCount || undefined },
     {
       id: 'saved-favourites',
       label: 'Saved Favourites',
@@ -169,6 +191,20 @@ export const TopBar: React.FC<TopBarProps> = ({
       badge: favouritesCount,
     },
     { id: 'travel-information', label: 'Travel Information', icon: Info },
+  ];
+
+  const bookYourTripItems: DrawerNavItem[] = [
+    { id: 'booking-accommodation', label: 'Accommodation Bookings', icon: BedDouble },
+    { id: 'booking-transport', label: 'Transport Bookings', icon: Car },
+    { id: 'booking-safaris', label: 'Safari & Tour Bookings', icon: Compass },
+    { id: 'booking-restaurants', label: 'Restaurant Reservations', icon: Utensils },
+    {
+      id: 'my-bookings',
+      label: 'My Bookings',
+      icon: CalendarCheck,
+      badge: bookingsCount || undefined,
+    },
+    { id: 'booking-assistance', label: 'Booking Assistance', icon: Headphones },
   ];
 
   const renderSection = (title: string, items: DrawerNavItem[]) => (
@@ -186,7 +222,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               type="button"
               tabIndex={isMenuOpen ? 0 : -1}
               onClick={() => handleDrawerSelect(item.id)}
-              className={`w-full min-h-[44px] px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00AA6C] ${
+              className={`w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00AA6C] ${
                 isActive
                   ? 'bg-[#EDF8F3] text-[#002B11] font-bold'
                   : 'text-[#002B11] hover:bg-[#F5F7F5] font-medium'
@@ -198,7 +234,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                     isActive ? 'text-[#00AA6C]' : 'text-[#002B11]/70'
                   }`}
                 />
-                <span className="text-[15px] leading-snug truncate">
+                <span className="text-[14px] leading-snug truncate">
                   {item.label}
                 </span>
               </span>
@@ -278,6 +314,56 @@ export const TopBar: React.FC<TopBarProps> = ({
               <ZambiaWayLogoMark />
             </a>
           </div>
+
+          {/* CENTER: Three-Pillar Platform Switcher (md+) */}
+          <nav
+            aria-label="Primary travel pillars"
+            className="hidden md:flex items-center gap-1 bg-[#F5F7F5] border border-black/[0.07] rounded-full p-1"
+          >
+            <button
+              type="button"
+              onClick={() => onNavigate('discover-zambia')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-display font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                activePillar === 'discover'
+                  ? 'bg-[#002B11] text-white shadow-2xs'
+                  : 'text-[#002B11]/80 hover:text-[#002B11] hover:bg-white'
+              }`}
+            >
+              Discover Zambia
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('plan-your-trip')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-display font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                activePillar === 'plan'
+                  ? 'bg-[#002B11] text-white shadow-2xs'
+                  : 'text-[#002B11]/80 hover:text-[#002B11] hover:bg-white'
+              }`}
+            >
+              <span>Plan Your Trip</span>
+              {itemCount > 0 && (
+                <span className="font-mono text-[11px] text-[#00AA6C] tabular-nums">
+                  ({itemCount})
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('book-your-trip')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-display font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                activePillar === 'book'
+                  ? 'bg-[#002B11] text-white shadow-2xs'
+                  : 'text-[#002B11]/80 hover:text-[#002B11] hover:bg-white'
+              }`}
+            >
+              <span>Book Your Trip</span>
+              {bookingsCount > 0 && (
+                <span className="font-mono text-[11px] text-[#00AA6C] tabular-nums">
+                  ({bookingsCount})
+                </span>
+              )}
+            </button>
+          </nav>
 
           {/* RIGHT: Download, Favorite, AI Chat & Compact Trip Bill Icon + Count */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -450,16 +536,16 @@ export const TopBar: React.FC<TopBarProps> = ({
             </div>
           )}
 
-          {/* Drawer Scrollable Navigation Sections */}
+          {/* Drawer Scrollable Three-Pillar Navigation Sections */}
           <div className="flex-1 overflow-y-auto thin-scrollbar px-3 py-5 space-y-5">
-            {renderSection('MAIN NAVIGATION', mainNavItems)}
+            {renderSection('DISCOVER ZAMBIA', discoverZambiaItems)}
 
             <div className="pt-5 border-t border-black/[0.07]">
-              {renderSection('EXPLORE ZAMBIA', exploreItems)}
+              {renderSection('PLAN YOUR TRIP', planYourTripItems)}
             </div>
 
             <div className="pt-5 border-t border-black/[0.07]">
-              {renderSection('TRAVEL TOOLS', travelToolItems)}
+              {renderSection('BOOK YOUR TRIP', bookYourTripItems)}
             </div>
           </div>
         </nav>

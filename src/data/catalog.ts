@@ -102,9 +102,10 @@ export const CATEGORY_LABELS: Record<BookingCategory, string> = {
   wellness: 'Wellness & Retreats',
 };
 
-export const CATEGORY_ORDER: BookingCategory[] = DIRECTORY_CATEGORIES.map(
-  (cat) => cat.id
-);
+export const CATEGORY_ORDER: BookingCategory[] = [
+  ...DIRECTORY_CATEGORIES.map((cat) => cat.id),
+  'attractions',
+];
 
 export const PLACES_TO_STAY_LISTINGS: Listing[] = [
   {

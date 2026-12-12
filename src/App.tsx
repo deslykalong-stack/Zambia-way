@@ -1,7 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowUpDown, CheckCircle2, MapPin } from 'lucide-react';
 import { AiTravelChatModal } from './components/AiTravelChatModal';
+import {
+  BookingsDashboardPage,
+  BookingsDashboardSection,
+} from './components/BookingsDashboardPage';
 import { CheckoutInvoiceModal } from './components/CheckoutInvoiceModal';
+import { DestinationHubPage } from './components/DestinationHubPage';
 import {
   DestinationModal,
   DiscoveryDetailModal,
@@ -30,6 +35,10 @@ import { TopThingsToDoPage } from './components/TopThingsToDoPage';
 import { TransportServicesPage } from './components/TransportServicesPage';
 import { TripBillSidebar } from './components/TripBillSidebar';
 import {
+  TripPlanWorkspacePage,
+  TripWorkspaceTab,
+} from './components/TripPlanWorkspacePage';
+import {
   CATALOG_LISTINGS,
   CATEGORY_LABELS,
   DIRECTORY_CATEGORIES,
@@ -49,16 +58,27 @@ import {
 import { HeaderCategoryPreset } from './data/topAttractionsData';
 import {
   BookingCategory,
+  BookingWorkflowStatus,
   CategoryFilter,
   CityFilter,
+  CoordinatedBookingRequest,
+  CustomTripExpense,
   Listing,
   ListingCity,
   PromoCodeState,
   QuickFilterKey,
+  SavedTripPlan,
   SearchCriteria,
+  SupplierBookingItem,
+  TravelerDetails,
   TripItem,
+  TripPlannerMeta,
   ZAMBIA_DESTINATIONS,
 } from './types/booking';
+import {
+  estimateAvailabilityStatus,
+  mapCategoryToPillarGroup,
+} from './utils/destinationMatcher';
 
 import {
   compareByHighestRated,
@@ -78,6 +98,9 @@ type SortOption =
   | 'price-desc';
 type ActivePageView =
   | 'home'
+  | 'destination-hub'
+  | 'trip-planner'
+  | 'bookings-dashboard'
   | 'top-things-to-do'
   | 'places-to-stay'
   | 'restaurants-destinations'
@@ -87,6 +110,10 @@ type ActivePageView =
 const STORAGE_KEY = 'zambiaway_trip_bill_v2';
 const FAVOURITES_STORAGE_KEY = 'zambiaway_favourites_v1';
 const PROFILE_STORAGE_KEY = 'zambiaway_traveler_profile_v1';
+const TRIP_META_STORAGE_KEY = 'zambiaway_trip_meta_v1';
+const CUSTOM_EXPENSES_STORAGE_KEY = 'zambiaway_custom_expenses_v1';
+const SAVED_TRIPS_STORAGE_KEY = 'zambiaway_saved_trips_v1';
+const BOOKINGS_STORAGE_KEY = 'zambiaway_bookings_v1';
 
 const calculateNights = (checkIn: string, checkOut: string): number => {
   const start = new Date(checkIn);
@@ -98,6 +125,102 @@ const calculateNights = (checkIn: string, checkOut: string): number => {
 
 const createCartId = () =>
   `trip-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+const recomputeBookingRequest = (
+  req: CoordinatedBookingRequest
+): CoordinatedBookingRequest => {
+  const activeItems = req.supplierItems.filter(
+    (item) => item.bookingStatus !== 'Booking Cancelled'
+  );
+  const customTotal = req.customExpenses.reduce(
+    (sum, exp) => sum + exp.unitPrice * exp.quantity,
+    0
+  );
+  const netAdjustment = customTotal + req.taxAmount - req.discountAmount;
+
+  if (activeItems.length === 0) {
+    return {
+      ...req,
+      lastUpdatedAt: new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+      quotedTotal: null,
+      confirmedTotal: null,
+      totalPaid: 0,
+      outstandingBalance: 0,
+      overallStatus: 'Booking Cancelled',
+    };
+  }
+
+  const hasAnyQuote = activeItems.some((i) => i.quotedAmount !== null);
+  const hasAnyConfirmed = activeItems.some((i) => i.confirmedAmount !== null);
+
+  const quotedItemsSum = activeItems.reduce(
+    (sum, i) => sum + (i.quotedAmount ?? i.estimatedAmount),
+    0
+  );
+  const confirmedItemsSum = activeItems.reduce(
+    (sum, i) => sum + (i.confirmedAmount ?? i.quotedAmount ?? i.estimatedAmount),
+    0
+  );
+
+  const quotedTotal = hasAnyQuote
+    ? Number(Math.max(0, quotedItemsSum + netAdjustment).toFixed(2))
+    : null;
+  const confirmedTotal = hasAnyConfirmed
+    ? Number(Math.max(0, confirmedItemsSum + netAdjustment).toFixed(2))
+    : null;
+
+  const paidItemsSum = activeItems.reduce((sum, i) => sum + i.amountPaid, 0);
+  const allActivePaid = activeItems.every((i) => i.amountPaid > 0);
+  const effectiveTarget = confirmedTotal ?? quotedTotal ?? req.estimatedTotal;
+
+  const totalPaid = allActivePaid
+    ? Number(Math.max(0, paidItemsSum + netAdjustment).toFixed(2))
+    : Number(paidItemsSum.toFixed(2));
+  const outstandingBalance = Number(
+    Math.max(0, effectiveTarget - totalPaid).toFixed(2)
+  );
+
+  let overallStatus: BookingWorkflowStatus = 'Request Submitted';
+  if (activeItems.every((i) => i.bookingStatus === 'Booking Confirmed')) {
+    overallStatus = 'Booking Confirmed';
+  } else if (
+    activeItems.every(
+      (i) =>
+        i.bookingStatus === 'Payment Received' ||
+        i.bookingStatus === 'Booking Confirmed'
+    )
+  ) {
+    overallStatus = 'Payment Received';
+  } else if (
+    activeItems.some((i) => i.bookingStatus === 'Awaiting Customer Payment')
+  ) {
+    overallStatus = 'Awaiting Customer Payment';
+  } else if (activeItems.some((i) => i.bookingStatus === 'Quotation Ready')) {
+    overallStatus = 'Quotation Ready';
+  } else if (
+    activeItems.some(
+      (i) => i.bookingStatus === 'Awaiting Supplier Confirmation'
+    )
+  ) {
+    overallStatus = 'Awaiting Supplier Confirmation';
+  }
+
+  return {
+    ...req,
+    lastUpdatedAt: new Date().toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    }),
+    quotedTotal,
+    confirmedTotal,
+    totalPaid,
+    outstandingBalance,
+    overallStatus,
+  };
+};
 
 const resolveListingCity = (location: string): ListingCity => {
   const lower = location.toLowerCase();
@@ -210,6 +333,81 @@ export default function App() {
   const [currency, setCurrency] = useState<string>('USD');
   const [country, setCountry] = useState<string>('Zambia');
 
+  // Three-Pillar Platform States (Destination Hub, Trip Planner Workspace, Coordinated Bookings)
+  const [activeDestinationHub, setActiveDestinationHub] =
+    useState<string>('Livingstone');
+  const [tripWorkspaceTab, setTripWorkspaceTab] =
+    useState<TripWorkspaceTab>('itinerary');
+  const [tripWorkspaceResetKey, setTripWorkspaceResetKey] = useState<number>(0);
+  const [bookingsSection, setBookingsSection] =
+    useState<BookingsDashboardSection>('all');
+  const [bookingsResetKey, setBookingsResetKey] = useState<number>(0);
+
+  const [tripMeta, setTripMeta] = useState<TripPlannerMeta>(() => {
+    try {
+      const saved = localStorage.getItem(TRIP_META_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.destination === 'string') {
+          return parsed as TripPlannerMeta;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return {
+      startingLocation: 'Lusaka',
+      destination: 'Livingstone',
+      arrivalDate: '2026-12-10',
+      departureDate: '2026-12-13',
+      adults: 2,
+      children: 0,
+      tripName: 'My Trip to Livingstone',
+      notes: '',
+    };
+  });
+
+  const [customExpenses, setCustomExpenses] = useState<CustomTripExpense[]>(() => {
+    try {
+      const saved = localStorage.getItem(CUSTOM_EXPENSES_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return [];
+  });
+
+  const [savedTrips, setSavedTrips] = useState<SavedTripPlan[]>(() => {
+    try {
+      const saved = localStorage.getItem(SAVED_TRIPS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return [];
+  });
+
+  const [bookingRequests, setBookingRequests] = useState<
+    CoordinatedBookingRequest[]
+  >(() => {
+    try {
+      const saved = localStorage.getItem(BOOKINGS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return [];
+  });
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tripItems));
@@ -242,14 +440,61 @@ export default function App() {
   }, [signedInUser]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(TRIP_META_STORAGE_KEY, JSON.stringify(tripMeta));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [tripMeta]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        CUSTOM_EXPENSES_STORAGE_KEY,
+        JSON.stringify(customExpenses)
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [customExpenses]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SAVED_TRIPS_STORAGE_KEY, JSON.stringify(savedTrips));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [savedTrips]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        BOOKINGS_STORAGE_KEY,
+        JSON.stringify(bookingRequests)
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [bookingRequests]);
+
+  useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 2600);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
   const nightsCount = useMemo(
-    () => calculateNights(search.checkIn, search.checkOut),
-    [search.checkIn, search.checkOut]
+    () =>
+      activePage === 'trip-planner'
+        ? calculateNights(tripMeta.arrivalDate, tripMeta.departureDate)
+        : calculateNights(search.checkIn, search.checkOut),
+    [
+      activePage,
+      tripMeta.arrivalDate,
+      tripMeta.departureDate,
+      search.checkIn,
+      search.checkOut,
+    ]
   );
 
   // Show Discovery homepage by default; transition to Bookable Directory when explicit search query is entered or explicitly opened
@@ -365,21 +610,32 @@ export default function App() {
     return copy;
   }, [baseFilteredListings, activeCategory, sortBy]);
 
-  // Billing Engine Calculations
+  // Billing Engine Calculations (Trip Items + Custom Trip Expenses)
   const subtotal = useMemo(
     () => tripItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
     [tripItems]
   );
 
-  const discountAmount = useMemo(() => {
-    if (!promo || subtotal === 0) return 0;
-    if (promo.discountType === 'percent') {
-      return Number(((subtotal * promo.value) / 100).toFixed(2));
-    }
-    return Math.min(subtotal, promo.value);
-  }, [promo, subtotal]);
+  const customExpensesTotal = useMemo(
+    () =>
+      customExpenses.reduce(
+        (sum, exp) => sum + exp.unitPrice * exp.quantity,
+        0
+      ),
+    [customExpenses]
+  );
 
-  const taxableBase = Math.max(0, subtotal - discountAmount);
+  const combinedSubtotal = subtotal + customExpensesTotal;
+
+  const discountAmount = useMemo(() => {
+    if (!promo || combinedSubtotal === 0) return 0;
+    if (promo.discountType === 'percent') {
+      return Number(((combinedSubtotal * promo.value) / 100).toFixed(2));
+    }
+    return Math.min(combinedSubtotal, promo.value);
+  }, [promo, combinedSubtotal]);
+
+  const taxableBase = Math.max(0, combinedSubtotal - discountAmount);
   const taxAmount = Number(((taxableBase * taxRatePercent) / 100).toFixed(2));
   const grandTotal = Number((taxableBase + taxAmount).toFixed(2));
 
@@ -442,6 +698,7 @@ export default function App() {
   const handleTopBarNavigate = (action: NavActionId) => {
     switch (action) {
       case 'home':
+      case 'discover-zambia':
         setActivePage('home');
         setActiveCategory('all');
         setIsDirectoryForceOpen(false);
@@ -482,17 +739,22 @@ export default function App() {
         scrollToHomeTarget('best-cities-heading');
         break;
       case 'wildlife':
-        setActivePage('home');
-        setActiveCategory('wildlife');
-        setIsDirectoryForceOpen(false);
-        setSearch((prev) => ({ ...prev, query: '' }));
-        scrollToHomeTarget('things-to-do-section');
+        handleOpenTopThingsToDo('Nature & Parks');
         break;
       case 'cultural-heritage':
         handleOpenTopThingsToDo('Museums & Heritage');
         break;
+      case 'plan-your-trip':
+      case 'create-trip':
+      case 'my-itinerary':
       case 'trip-bill':
-        handleToggleTopBarBill();
+        handleOpenTripPlanner('itinerary');
+        break;
+      case 'travel-budget':
+        handleOpenTripPlanner('compare');
+        break;
+      case 'saved-trips':
+        handleOpenTripPlanner('saved');
         break;
       case 'saved-favourites':
         setIsFavouritesModalOpen(true);
@@ -502,6 +764,25 @@ export default function App() {
         setIsDirectoryForceOpen(false);
         setSearch((prev) => ({ ...prev, query: '' }));
         scrollToHomeTarget('travel-tips-heading');
+        break;
+      case 'book-your-trip':
+      case 'my-bookings':
+        handleOpenBookingsDashboard('all');
+        break;
+      case 'booking-accommodation':
+        handleOpenBookingsDashboard('accommodation');
+        break;
+      case 'booking-transport':
+        handleOpenBookingsDashboard('transport');
+        break;
+      case 'booking-safaris':
+        handleOpenBookingsDashboard('tours-safaris');
+        break;
+      case 'booking-restaurants':
+        handleOpenBookingsDashboard('restaurants');
+        break;
+      case 'booking-assistance':
+        handleOpenBookingsDashboard('assistance');
         break;
     }
   };
@@ -959,6 +1240,247 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenDestinationHub = (destinationName: string) => {
+    setActiveDestinationHub(destinationName);
+    setActivePage('destination-hub');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenTripPlanner = (
+    tab: TripWorkspaceTab = 'itinerary',
+    destinationOverride?: string
+  ) => {
+    if (destinationOverride) {
+      setTripMeta((prev) => ({
+        ...prev,
+        destination: destinationOverride,
+        tripName: `My Trip to ${destinationOverride}`,
+      }));
+    }
+    setTripWorkspaceTab(tab);
+    setTripWorkspaceResetKey((k) => k + 1);
+    setActivePage('trip-planner');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenBookingsDashboard = (
+    section: BookingsDashboardSection = 'all'
+  ) => {
+    setBookingsSection(section);
+    setBookingsResetKey((k) => k + 1);
+    setActivePage('bookings-dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleUpdateTripMeta = (patch: Partial<TripPlannerMeta>) => {
+    setTripMeta((prev) => {
+      const next = { ...prev, ...patch };
+      if (
+        patch.arrivalDate ||
+        patch.departureDate ||
+        patch.adults !== undefined ||
+        patch.children !== undefined
+      ) {
+        setSearch((s) => ({
+          ...s,
+          checkIn: next.arrivalDate,
+          checkOut: next.departureDate,
+          guests: Math.max(1, next.adults + next.children),
+        }));
+      }
+      return next;
+    });
+  };
+
+  const handleAddCustomExpense = (expense: Omit<CustomTripExpense, 'id'>) => {
+    setCustomExpenses((prev) => [
+      ...prev,
+      {
+        ...expense,
+        id: `exp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      },
+    ]);
+    setToastMessage(`Added "${expense.title}" to Additional Expenses`);
+  };
+
+  const handleRemoveCustomExpense = (id: string) => {
+    setCustomExpenses((prev) => prev.filter((e) => e.id !== id));
+  };
+
+  const handleUpdateCustomExpenseQty = (id: string, nextQty: number) => {
+    setCustomExpenses((prev) =>
+      prev.map((e) =>
+        e.id === id ? { ...e, quantity: Math.max(1, nextQty) } : e
+      )
+    );
+  };
+
+  const handleSaveTripPlan = (name: string) => {
+    const cleanName = name.trim() || tripMeta.tripName || `Trip to ${tripMeta.destination}`;
+    const newPlan: SavedTripPlan = {
+      id: `plan-${Date.now()}`,
+      name: cleanName,
+      savedAt: new Date().toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }),
+      meta: { ...tripMeta, tripName: cleanName },
+      items: [...tripItems],
+      customExpenses: [...customExpenses],
+      promo,
+      taxRatePercent,
+    };
+    setSavedTrips((prev) => [newPlan, ...prev]);
+    setToastMessage(`Saved trip plan "${cleanName}"`);
+  };
+
+  const handleLoadSavedTrip = (planId: string) => {
+    const plan = savedTrips.find((p) => p.id === planId);
+    if (!plan) return;
+    setTripMeta(plan.meta);
+    setTripItems(plan.items);
+    setCustomExpenses(plan.customExpenses);
+    setPromo(plan.promo);
+    setTaxRatePercent(plan.taxRatePercent);
+    setSearch((s) => ({
+      ...s,
+      checkIn: plan.meta.arrivalDate,
+      checkOut: plan.meta.departureDate,
+      guests: Math.max(1, plan.meta.adults + plan.meta.children),
+    }));
+    setTripWorkspaceTab('itinerary');
+    setTripWorkspaceResetKey((k) => k + 1);
+    setToastMessage(`Loaded trip plan "${plan.name}"`);
+  };
+
+  const handleDeleteSavedTrip = (planId: string) => {
+    setSavedTrips((prev) => prev.filter((p) => p.id !== planId));
+    setToastMessage('Deleted saved trip plan');
+  };
+
+  const handleSubmitBookingRequest = (
+    traveler: TravelerDetails
+  ): CoordinatedBookingRequest => {
+    const requestRef = `ZW-${new Date().getFullYear()}-${Math.floor(
+      100000 + Math.random() * 899999
+    )}`;
+    const nowLabel = new Date().toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
+    const supplierItems: SupplierBookingItem[] = tripItems.map((item, idx) => {
+      const avail = estimateAvailabilityStatus(item.unitPrice > 0);
+      return {
+        id: `sup-${idx + 1}-${Date.now().toString(36)}`,
+        sourceItemId: item.cartItemId,
+        title: item.title,
+        supplierName: item.title,
+        city: item.city,
+        category: item.category,
+        pillarBookingGroup: mapCategoryToPillarGroup(item.category),
+        date: item.selectedDate,
+        quantity: item.quantity,
+        unitLabel: item.unitLabel,
+        configurationSummary: item.configurationSummary,
+        estimatedAmount: Number((item.unitPrice * item.quantity).toFixed(2)),
+        quotedAmount: null,
+        confirmedAmount: null,
+        amountPaid: 0,
+        availabilityStatus: avail.status,
+        bookingStatus: 'Request Submitted',
+        supplierReference: `SUP-${requestRef.slice(-4)}-${idx + 1}`,
+      };
+    });
+
+    const created: CoordinatedBookingRequest = {
+      requestRef,
+      submittedAt: nowLabel,
+      lastUpdatedAt: nowLabel,
+      tripMeta: { ...tripMeta },
+      traveler,
+      supplierItems,
+      customExpenses: [...customExpenses],
+      promoCodeApplied: promo?.code ?? null,
+      discountAmount,
+      taxRatePercent,
+      taxAmount,
+      estimatedTotal: grandTotal,
+      quotedTotal: null,
+      confirmedTotal: null,
+      totalPaid: 0,
+      outstandingBalance: grandTotal,
+      overallStatus: 'Request Submitted',
+    };
+
+    setBookingRequests((prev) => [created, ...prev]);
+    setToastMessage(
+      `Booking request ${requestRef} submitted (awaiting supplier confirmation)`
+    );
+    return created;
+  };
+
+  const handleUpdateSupplierItem = (
+    requestRef: string,
+    itemId: string,
+    patch: Partial<SupplierBookingItem>
+  ) => {
+    setBookingRequests((prev) =>
+      prev.map((req) => {
+        if (req.requestRef !== requestRef) return req;
+        const nextItems = req.supplierItems.map((item) =>
+          item.id === itemId ? { ...item, ...patch } : item
+        );
+        return recomputeBookingRequest({ ...req, supplierItems: nextItems });
+      })
+    );
+    setToastMessage('Updated supplier booking status');
+  };
+
+  const handleSendAllToSuppliers = (requestRef: string) => {
+    setBookingRequests((prev) =>
+      prev.map((req) => {
+        if (req.requestRef !== requestRef) return req;
+        const nextItems = req.supplierItems.map((item) =>
+          item.bookingStatus === 'Request Submitted'
+            ? {
+                ...item,
+                bookingStatus:
+                  'Awaiting Supplier Confirmation' as BookingWorkflowStatus,
+                availabilityStatus: 'Pending Check' as const,
+              }
+            : item
+        );
+        return recomputeBookingRequest({ ...req, supplierItems: nextItems });
+      })
+    );
+    setToastMessage(`Dispatched all pending requests in ${requestRef} to suppliers`);
+  };
+
+  const handleRecordFullPayment = (requestRef: string) => {
+    setBookingRequests((prev) =>
+      prev.map((req) => {
+        if (req.requestRef !== requestRef) return req;
+        const nextItems = req.supplierItems.map((item) => {
+          if (item.bookingStatus === 'Booking Cancelled') return item;
+          const settledAmt =
+            item.confirmedAmount ?? item.quotedAmount ?? item.estimatedAmount;
+          return {
+            ...item,
+            quotedAmount: item.quotedAmount ?? item.estimatedAmount,
+            amountPaid: settledAmt,
+            bookingStatus: (item.bookingStatus === 'Booking Confirmed'
+              ? 'Booking Confirmed'
+              : 'Payment Received') as BookingWorkflowStatus,
+          };
+        });
+        return recomputeBookingRequest({ ...req, supplierItems: nextItems });
+      })
+    );
+    setToastMessage(`Payment recorded for ${requestRef}`);
+  };
+
   const handleNavigateHomeFromTopThings = () => {
     setActivePage('home');
     setActiveCategory('all');
@@ -975,37 +1497,67 @@ export default function App() {
       ? 'All Zambia Tourism Directory'
       : `${activeCategoryMeta?.number}. ${CATEGORY_LABELS[activeCategory]}`;
 
+  const activePillar: 'discover' | 'plan' | 'book' =
+    activePage === 'trip-planner'
+      ? 'plan'
+      : activePage === 'bookings-dashboard'
+        ? 'book'
+        : 'discover';
+
   const activeNavId: NavActionId | undefined =
-    activePage === 'places-to-stay'
-      ? 'accommodation'
-      : activePage === 'restaurants-destinations'
-        ? 'dining'
-        : activePage === 'restaurants'
-          ? 'restaurants'
-          : activePage === 'transport'
-            ? 'transport'
-            : activePage === 'top-things-to-do'
-              ? selectedAttractionCategory === 'Tours & Adventure'
-                ? 'safaris'
-                : selectedAttractionCategory === 'Museums & Heritage'
-                  ? 'cultural-heritage'
-                  : 'things-to-do'
-              : showBookingDirectory
-                ? 'directory'
-                : activeCategory === 'tours-safaris'
-                  ? 'safaris'
-                  : activeCategory === 'wildlife'
-                    ? 'wildlife'
-                    : activeCategory === 'culture'
-                      ? 'cultural-heritage'
-                      : undefined;
+    activePage === 'trip-planner'
+      ? tripWorkspaceTab === 'compare'
+        ? 'travel-budget'
+        : tripWorkspaceTab === 'saved'
+          ? 'saved-trips'
+          : 'my-itinerary'
+      : activePage === 'bookings-dashboard'
+        ? bookingsSection === 'accommodation'
+          ? 'booking-accommodation'
+          : bookingsSection === 'transport'
+            ? 'booking-transport'
+            : bookingsSection === 'tours-safaris'
+              ? 'booking-safaris'
+              : bookingsSection === 'restaurants'
+                ? 'booking-restaurants'
+                : bookingsSection === 'assistance'
+                  ? 'booking-assistance'
+                  : 'my-bookings'
+        : activePage === 'destination-hub'
+          ? 'popular-destinations'
+          : activePage === 'places-to-stay'
+            ? 'accommodation'
+            : activePage === 'restaurants-destinations'
+              ? 'dining'
+              : activePage === 'restaurants'
+                ? 'restaurants'
+                : activePage === 'transport'
+                  ? 'transport'
+                  : activePage === 'top-things-to-do'
+                    ? selectedAttractionCategory === 'Tours & Adventure'
+                      ? 'safaris'
+                      : selectedAttractionCategory === 'Museums & Heritage'
+                        ? 'cultural-heritage'
+                        : 'things-to-do'
+                    : showBookingDirectory
+                      ? 'directory'
+                      : activeCategory === 'tours-safaris'
+                        ? 'safaris'
+                        : activeCategory === 'wildlife'
+                          ? 'wildlife'
+                          : activeCategory === 'culture'
+                            ? 'cultural-heritage'
+                            : undefined;
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-white text-[#002B11]">
       <TopBar
         activeNavId={activeNavId}
+        activePillar={activePillar}
         itemCount={tripItems.length}
         favouritesCount={favouriteIds.size}
+        bookingsCount={bookingRequests.length}
+        savedTripsCount={savedTrips.length}
         signedInUser={signedInUser}
         onOpenSignIn={() => setIsSignInModalOpen(true)}
         onSignOut={() => {
@@ -1019,7 +1571,134 @@ export default function App() {
         onNavigate={handleTopBarNavigate}
       />
 
-      {activePage === 'top-things-to-do' ? (
+      {activePage === 'destination-hub' ? (
+        <>
+          <main className="flex-1">
+            <DestinationHubPage
+              destinationName={activeDestinationHub}
+              search={search}
+              nightsCount={nightsCount}
+              favouriteIds={favouriteIds}
+              inTripListingIds={inTripListingIds}
+              onSelectDestination={handleOpenDestinationHub}
+              onToggleFavourite={handleToggleFavourite}
+              onSelectListing={setSelectedListing}
+              onSelectRestaurant={setSelectedRestaurant}
+              onSelectDiscoveryItem={setSelectedDiscoveryItem}
+              onQuickAddToTrip={handleAddToTrip}
+              onPlanTripHere={(destName) =>
+                handleOpenTripPlanner('itinerary', destName)
+              }
+              onOpenCategoryPage={(page) => {
+                if (page === 'places-to-stay') handleOpenAccommodationPage();
+                else if (page === 'restaurants') handleBrowseAllRestaurants();
+                else if (page === 'top-things-to-do')
+                  handleOpenTopThingsToDo('Attractions');
+                else if (page === 'transport') handleOpenTransportPage();
+              }}
+              onNavigateHome={handleNavigateHomeFromTopThings}
+            />
+          </main>
+
+          <TripBillSidebar
+            drawerOnly
+            items={tripItems}
+            subtotal={subtotal}
+            promo={promo}
+            discountAmount={discountAmount}
+            taxRatePercent={taxRatePercent}
+            taxAmount={taxAmount}
+            grandTotal={grandTotal}
+            isCollapsed={false}
+            isMobileOpen={isMobileBillOpen}
+            onToggleCollapse={() => {}}
+            onCloseMobile={() => setIsMobileBillOpen(false)}
+            onOpenMobile={() => setIsMobileBillOpen(true)}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onApplyPromo={handleApplyPromo}
+            onRemovePromo={() => setPromo(null)}
+            onChangeTaxRate={setTaxRatePercent}
+            onClearTrip={() => {
+              setTripItems([]);
+              setPromo(null);
+            }}
+            onLoadSampleTrip={handleLoadSampleTrip}
+            onOpenFullPlanner={() => {
+              setIsMobileBillOpen(false);
+              handleOpenTripPlanner('itinerary');
+            }}
+            onProceedToCheckout={() => {
+              setIsMobileBillOpen(false);
+              setIsCheckoutOpen(true);
+            }}
+          />
+        </>
+      ) : activePage === 'trip-planner' ? (
+        <main className="flex-1">
+          <TripPlanWorkspacePage
+            key={`${tripWorkspaceResetKey}-${tripWorkspaceTab}`}
+            initialTab={tripWorkspaceTab}
+            tripMeta={tripMeta}
+            onUpdateTripMeta={handleUpdateTripMeta}
+            nightsCount={nightsCount}
+            items={tripItems}
+            customExpenses={customExpenses}
+            savedTrips={savedTrips}
+            latestBookingRequest={bookingRequests[0] ?? null}
+            subtotal={subtotal}
+            customExpensesTotal={customExpensesTotal}
+            promo={promo}
+            discountAmount={discountAmount}
+            taxRatePercent={taxRatePercent}
+            taxAmount={taxAmount}
+            grandTotal={grandTotal}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onQuickAddToTrip={handleAddToTrip}
+            onAddCustomExpense={handleAddCustomExpense}
+            onRemoveCustomExpense={handleRemoveCustomExpense}
+            onUpdateCustomExpenseQty={handleUpdateCustomExpenseQty}
+            onApplyPromo={handleApplyPromo}
+            onRemovePromo={() => setPromo(null)}
+            onChangeTaxRate={setTaxRatePercent}
+            onSaveTripPlan={handleSaveTripPlan}
+            onLoadSavedTrip={handleLoadSavedTrip}
+            onDeleteSavedTrip={handleDeleteSavedTrip}
+            onLoadSampleTrip={handleLoadSampleTrip}
+            onProceedToBooking={() => setIsCheckoutOpen(true)}
+            onNavigateDirectoryPage={(page) => {
+              if (page === 'places-to-stay') handleOpenAccommodationPage();
+              else if (page === 'restaurants') handleBrowseAllRestaurants();
+              else if (page === 'top-things-to-do')
+                handleOpenTopThingsToDo('Attractions');
+              else if (page === 'transport') handleOpenTransportPage();
+            }}
+            onOpenDestinationHub={handleOpenDestinationHub}
+            onSelectListing={setSelectedListing}
+            onNotify={setToastMessage}
+            onNavigateHome={handleNavigateHomeFromTopThings}
+          />
+        </main>
+      ) : activePage === 'bookings-dashboard' ? (
+        <main className="flex-1">
+          <BookingsDashboardPage
+            key={`${bookingsResetKey}-${bookingsSection}`}
+            initialSection={bookingsSection}
+            bookingRequests={bookingRequests}
+            onUpdateSupplierItem={handleUpdateSupplierItem}
+            onSendAllToSuppliers={handleSendAllToSuppliers}
+            onRecordFullPayment={handleRecordFullPayment}
+            onOpenTripPlanner={() => handleOpenTripPlanner('itinerary')}
+            onLoadSampleTripAndOpenCheckout={() => {
+              if (tripItems.length === 0) handleLoadSampleTrip();
+              setIsCheckoutOpen(true);
+            }}
+            onNotify={setToastMessage}
+            onNavigateHome={handleNavigateHomeFromTopThings}
+          />
+        </main>
+      ) : activePage === 'top-things-to-do' ? (
         <>
           <main className="flex-1">
             <TopThingsToDoPage
@@ -1058,6 +1737,10 @@ export default function App() {
               setPromo(null);
             }}
             onLoadSampleTrip={handleLoadSampleTrip}
+            onOpenFullPlanner={() => {
+              setIsMobileBillOpen(false);
+              handleOpenTripPlanner('itinerary');
+            }}
             onProceedToCheckout={() => {
               setIsMobileBillOpen(false);
               setIsCheckoutOpen(true);
@@ -1102,6 +1785,10 @@ export default function App() {
               setPromo(null);
             }}
             onLoadSampleTrip={handleLoadSampleTrip}
+            onOpenFullPlanner={() => {
+              setIsMobileBillOpen(false);
+              handleOpenTripPlanner('itinerary');
+            }}
             onProceedToCheckout={() => {
               setIsMobileBillOpen(false);
               setIsCheckoutOpen(true);
@@ -1146,6 +1833,10 @@ export default function App() {
               setPromo(null);
             }}
             onLoadSampleTrip={handleLoadSampleTrip}
+            onOpenFullPlanner={() => {
+              setIsMobileBillOpen(false);
+              handleOpenTripPlanner('itinerary');
+            }}
             onProceedToCheckout={() => {
               setIsMobileBillOpen(false);
               setIsCheckoutOpen(true);
@@ -1193,6 +1884,10 @@ export default function App() {
               setPromo(null);
             }}
             onLoadSampleTrip={handleLoadSampleTrip}
+            onOpenFullPlanner={() => {
+              setIsMobileBillOpen(false);
+              handleOpenTripPlanner('itinerary');
+            }}
             onProceedToCheckout={() => {
               setIsMobileBillOpen(false);
               setIsCheckoutOpen(true);
@@ -1236,6 +1931,10 @@ export default function App() {
               setPromo(null);
             }}
             onLoadSampleTrip={handleLoadSampleTrip}
+            onOpenFullPlanner={() => {
+              setIsMobileBillOpen(false);
+              handleOpenTripPlanner('itinerary');
+            }}
             onProceedToCheckout={() => {
               setIsMobileBillOpen(false);
               setIsCheckoutOpen(true);
@@ -1254,6 +1953,8 @@ export default function App() {
             onClearFilters={handleClearFilters}
             categoryCounts={categoryCounts}
             nightsCount={nightsCount}
+            onOpenTripPlanner={() => handleOpenTripPlanner('itinerary')}
+            onOpenBookingsDashboard={() => handleOpenBookingsDashboard('all')}
           />
 
           {/* Main Workspace: Discovery Homepage OR Filtered Bookable Directory + Persistent Trip Bill */}
@@ -1277,6 +1978,10 @@ export default function App() {
                   onOpenRestaurantsPage={handleOpenRestaurantsPage}
                   onSelectRestaurant={setSelectedRestaurant}
                   onOpenTransportPage={handleOpenTransportPage}
+                  onOpenTripPlanner={() => handleOpenTripPlanner('itinerary')}
+                  onOpenBookingsDashboard={() =>
+                    handleOpenBookingsDashboard('all')
+                  }
                   activeCategory={activeCategory}
                   onSelectCategory={handleSelectCategory}
                 />
@@ -1306,6 +2011,10 @@ export default function App() {
                     setPromo(null);
                   }}
                   onLoadSampleTrip={handleLoadSampleTrip}
+                  onOpenFullPlanner={() => {
+                    setIsMobileBillOpen(false);
+                    handleOpenTripPlanner('itinerary');
+                  }}
                   onProceedToCheckout={() => {
                     setIsMobileBillOpen(false);
                     setIsCheckoutOpen(true);
@@ -1442,6 +2151,10 @@ export default function App() {
                   setPromo(null);
                 }}
                 onLoadSampleTrip={handleLoadSampleTrip}
+                onOpenFullPlanner={() => {
+                  setIsMobileBillOpen(false);
+                  handleOpenTripPlanner('itinerary');
+                }}
                 onProceedToCheckout={() => {
                   setIsMobileBillOpen(false);
                   setIsCheckoutOpen(true);
@@ -1468,6 +2181,8 @@ export default function App() {
         }}
         onSelectDirectoryCategory={handleFooterSelectCategory}
         onScrollToThingsToDo={() => handleOpenTopThingsToDo('Attractions')}
+        onOpenTripPlanner={() => handleOpenTripPlanner('itinerary')}
+        onOpenBookingsDashboard={() => handleOpenBookingsDashboard('all')}
         onOpenInfoModal={setFooterInfoTopic}
       />
 
@@ -1538,6 +2253,10 @@ export default function App() {
       <DestinationModal
         destination={selectedDestination}
         onClose={() => setSelectedDestination(null)}
+        onOpenDestinationHub={handleOpenDestinationHub}
+        onPlanTripToDestination={(destName) =>
+          handleOpenTripPlanner('itinerary', destName)
+        }
         onExploreCityListings={handleExploreCityListings}
       />
 
@@ -1597,10 +2316,11 @@ export default function App() {
         }}
       />
 
-      {/* Checkout & Official Printable Invoice Modal */}
+      {/* Checkout & Coordinated Booking Request Modal */}
       <CheckoutInvoiceModal
         isOpen={isCheckoutOpen}
         items={tripItems}
+        customExpenses={customExpenses}
         subtotal={subtotal}
         promo={promo}
         discountAmount={discountAmount}
@@ -1609,8 +2329,11 @@ export default function App() {
         grandTotal={grandTotal}
         defaultTraveler={signedInUser}
         onClose={() => setIsCheckoutOpen(false)}
+        onSubmitBookingRequest={handleSubmitBookingRequest}
+        onOpenBookingsDashboard={() => handleOpenBookingsDashboard('all')}
         onCompleteNewTrip={() => {
           setTripItems([]);
+          setCustomExpenses([]);
           setPromo(null);
           setIsCheckoutOpen(false);
         }}
